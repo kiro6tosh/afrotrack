@@ -1,7 +1,271 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Products | Afrotrack</title><link rel="stylesheet" href="style.css"></head>
-<body><header><p class="label">Lockery · Client review · Draft content structure</p>
-<p class="brand">Afrotrack</p><nav aria-label="Pages"><ul><li><a href="index.html">Home</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="industries.html">Industries</a></li><li><a aria-current=page href="products.html">Products</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="support.html">Support</a></li><li><a href="quote.html">Request a quote</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></nav></header>
-<main><h1>Products</h1><p>Present verified hardware specifications and datasheets.</p><section><h2>Tracker catalogue</h2><p>Afro 125, 230, 920, AfroSAT Duo and 965. Specifications require approval.</p></section><section><h2>Product finder</h2><p>Choose asset type and required features to compare options.</p></section></main>
-<footer>Review preview · No live submissions or authentication</footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker Catalogue | Afrotrack</title>
+<meta name="description" content="Compare Afrotrack trackers — Afro 125, Afro 230, Afro 920, Afro 965 and AfroSAT Duo — with published specifications and a quote builder.">
+<meta name="theme-color" content="#0d763c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/afro.css">
+
+</head>
+<body class="">
+
+<a class="skip" href="#content">Skip to content</a>
+<header class="header" data-header>
+  <div class="header__inner">
+    <a href="index.html" class="header__logo" aria-label="Afrotrack home">
+      <img class="header__logo-dark" src="assets/logo-lockup.png" alt="Afrotrack" width="897" height="185" loading="eager">
+      <img class="header__logo-light" src="assets/logo-lockup-white.png" alt="" width="897" height="185" loading="eager" aria-hidden="true">
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__item" href="index.html">Home</a>
+      <div class="mega" data-mega="solutions"><button type="button" class="nav__item mega__trigger" aria-expanded="false" aria-haspopup="true">Solutions<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega__panel" id="mega-solutions"><div class="mega__column"><p class="mega__col-title">Solutions</p><ul class="mega__list"><li><a class="mega__item" href="solutions.html#tracking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Fleet Tracking</strong><span>Live location, trip history and geofencing.</span></span></a></li><li><a class="mega__item" href="solutions.html#fuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 9h3a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span><strong>Fuel Management</strong><span>Fuel readings, refills and exception reporting.</span></span></a></li><li><a class="mega__item" href="solutions.html#security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/></svg><span><strong>Fleet Security</strong><span>Alerts, monitoring and safe response.</span></span></a></li></ul></div><div class="mega__column mega__divider"><p class="mega__col-title">By outcome</p><ul class="mega__list"><li><a class="mega__item" href="solutions.html#driver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span><strong>Driver Behaviour</strong><span>Scoring, harsh events and coaching.</span></span></a></li><li><a class="mega__item" href="solutions.html#security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><strong>Remote Immobilisation</strong><span>Disable a vehicle the moment it is stolen.</span></span></a></li><li><a class="mega__item" href="solutions.html#tracking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h5.5"/></svg><span><strong>Route &amp; Utilisation</strong><span>Route planning and asset utilisation.</span></span></a></li></ul></div></div></div>
+      <div class="mega" data-mega="industries"><button type="button" class="nav__item mega__trigger" aria-expanded="false" aria-haspopup="true">Industries<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega__panel" id="mega-industries"><div class="mega__column"><p class="mega__col-title">Industries</p><ul class="mega__list"><li><a class="mega__item" href="industries.html#logistics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5H14v11H2V6.5Z"/><path d="M14 9h4l4 3.5V16h-8V9Z"/><circle cx="7" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg><span><strong>Transport &amp; Logistics</strong><span>Visibility across courier and delivery fleets.</span></span></a></li><li><a class="mega__item" href="industries.html#rental"><span><strong>Rental &amp; Car Sharing</strong><span>Utilisation, misuse control and handover records.</span></span></a></li><li><a class="mega__item" href="industries.html#construction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6 3-3Z"/><path d="M11 7L3 15v4h4l8-8"/></svg><span><strong>Construction &amp; Plant</strong><span>Equipment visibility and site-level risk reporting.</span></span></a></li></ul></div><div class="mega__column mega__divider"><p class="mega__col-title">More sectors</p><ul class="mega__list"><li><a class="mega__item" href="industries.html#insurance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/></svg><span><strong>Insurance</strong><span>Evidence, recovery and claim-grade reporting.</span></span></a></li><li><a class="mega__item" href="industries.html#mining"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 2.5 15 0 18-2.5-3-2.5-15.4 0-18Z"/></svg><span><strong>Mining &amp; Agriculture</strong><span>Spread-out assets where signal is unreliable.</span></span></a></li><li><a class="mega__item" href="industries.html#public"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg><span><strong>Government &amp; Utilities</strong><span>Public fleets and service vehicles.</span></span></a></li></ul></div></div></div>
+      <div class="mega" data-mega="products"><button type="button" class="nav__item mega__trigger" aria-expanded="false" aria-haspopup="true">Catalogue<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega__panel" id="mega-products"><div class="mega__column"><p class="mega__col-title">Trackers</p><ul class="mega__list"><li><a class="mega__item" href="products.html#afro-125"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 9h3a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span><strong>Afro 125</strong><span>Fuel monitoring with RS232 and RS485.</span></span></a></li><li><a class="mega__item" href="products.html#afro-230"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M4.5 18a9 9 0 1 1 15 0"/></svg><span><strong>Afro 230</strong><span>Compact IP67 tracker for every fleet size.</span></span></a></li><li><a class="mega__item" href="products.html#afro-920"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5a15 15 0 0 1 19 0"/><path d="M6 12.5a10 10 0 0 1 12 0"/><path d="M9.5 16.5a5 5 0 0 1 5 0"/><circle cx="12" cy="20" r="1"/></svg><span><strong>Afro 920</strong><span>Bluetooth dual-connectivity tracker.</span></span></a></li></ul></div><div class="mega__column mega__divider"><p class="mega__col-title">Specialised</p><ul class="mega__list"><li><a class="mega__item" href="products.html#afro-965"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/></svg><span><strong>Afro 965</strong><span>Rugged low-energy tracker for motorcycles.</span></span></a></li><li><a class="mega__item" href="products.html#afrosat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0 1 7-7M8 15a4 4 0 0 1 4-4"/><circle cx="12" cy="18" r="2"/><path d="M14 6l4-3 3 3-3 4"/></svg><span><strong>AfroSAT Duo</strong><span>Satellite fallback with GSM failover.</span></span></a></li><li><a class="mega__item" href="products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><strong>Compare Models</strong><span>Specifications, categories and fitment.</span></span></a></li></ul></div></div></div>
+      <a class="nav__item" href="pricing.html">Pricing</a>
+      <a class="nav__item" href="about.html">About</a>
+      <div class="mega mega--right" data-mega="company"><button type="button" class="nav__item mega__trigger" aria-expanded="false" aria-haspopup="true">Company<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega__panel" id="mega-company"><div class="mega__column"><p class="mega__col-title">Afrotrack</p><ul class="mega__list"><li><a class="mega__item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg><span><strong>About Afrotrack</strong><span>Who we are and how we work.</span></span></a></li><li><a class="mega__item" href="support.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span><strong>Support</strong><span>Installation, help centre and customer portal.</span></span></a></li></ul></div><div class="mega__column mega__divider"><p class="mega__col-title">Support</p><ul class="mega__list"><li><a class="mega__item" href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 6.5L21 6"/></svg><span><strong>Request a Quote</strong><span>Tell us about your fleet.</span></span></a></li><li><a class="mega__item" href="/acp/sign-in.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><strong>Customer Portal</strong><span>Sign in to the live platform.</span></span></a></li></ul></div></div></div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--green btn--sm" href="quote.html">Request a quote</a>
+      <button type="button" class="burger" data-burger aria-expanded="false" aria-label="Open menu" aria-controls="drawer">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer>
+  <div class="drawer__group"><a class="drawer__link" href="index.html">Home</a></div>
+  <div class="drawer__group"><button type="button" class="drawer__link" data-drawer-link aria-expanded="false" aria-controls="drawer-solutions">Solutions<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="drawer__sub" id="drawer-solutions"><li><a href="solutions.html#tracking">Fleet Tracking</a></li><li><a href="solutions.html#fuel">Fuel Management</a></li><li><a href="solutions.html#security">Fleet Security</a></li><li><a href="solutions.html#driver">Driver Behaviour</a></li><li><a href="solutions.html#security">Remote Immobilisation</a></li><li><a href="solutions.html#tracking">Route &amp; Utilisation</a></li></ul></div>
+  <div class="drawer__group"><button type="button" class="drawer__link" data-drawer-link aria-expanded="false" aria-controls="drawer-industries">Industries<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="drawer__sub" id="drawer-industries"><li><a href="industries.html#logistics">Transport &amp; Logistics</a></li><li><a href="industries.html#rental">Rental &amp; Car Sharing</a></li><li><a href="industries.html#construction">Construction &amp; Plant</a></li><li><a href="industries.html#insurance">Insurance</a></li><li><a href="industries.html#mining">Mining &amp; Agriculture</a></li><li><a href="industries.html#public">Government &amp; Utilities</a></li></ul></div>
+  <div class="drawer__group"><button type="button" class="drawer__link" data-drawer-link aria-expanded="false" aria-controls="drawer-catalogue">Catalogue<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="drawer__sub" id="drawer-catalogue"><li><a href="products.html#afro-125">Afro 125</a></li><li><a href="products.html#afro-230">Afro 230</a></li><li><a href="products.html#afro-920">Afro 920</a></li><li><a href="products.html#afro-965">Afro 965</a></li><li><a href="products.html#afrosat">AfroSAT Duo</a></li><li><a href="products.html">Compare Models</a></li></ul></div>
+  <div class="drawer__group"><a class="drawer__link" href="pricing.html">Pricing</a></div>
+  <div class="drawer__group"><a class="drawer__link" href="about.html">About</a></div>
+  <div class="drawer__group"><button type="button" class="drawer__link" data-drawer-link aria-expanded="false" aria-controls="drawer-company">Company<svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="drawer__sub" id="drawer-company"><li><a href="about.html">About Afrotrack</a></li><li><a href="support.html">Support</a></li><li><a href="quote.html">Request a Quote</a></li><li><a href="/acp/sign-in.html">Customer Portal</a></li></ul></div>
+  <a class="btn btn--green btn--block" href="quote.html">Request a quote</a>
+</div>
+<main id="content">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Catalogue</li></ol>
+      <p class="eyebrow eyebrow--light">Catalogue</p>
+      <h1><span class="tt-light">The Right Tracker</span> <span class="tt-strong">For Every Fleet.</span></h1>
+      <p>Five purpose-built trackers, each with published specifications. Filter by what you track, then build a quote request from your selection.</p>
+      <div class="hero__actions mt-3"><a class="btn btn--light" href="quote.html">Request a quote<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="section" data-catalogue>
+  <div class="container">
+    <div class="shop">
+      
+    <aside class="shop__filters" aria-label="Filter products">
+      <div class="filters__group">
+        <p class="filters__legend">Category</p>
+        <ul class="filters__list"><button type="button" class="filters__btn is-active" data-filter="all"><span>All trackers</span><span class="filters__count">5</span></button><button type="button" class="filters__btn" data-filter="advanced"><span>Advanced</span><span class="filters__count">2</span></button><button type="button" class="filters__btn" data-filter="dual"><span>Dual connectivity</span><span class="filters__count">2</span></button><button type="button" class="filters__btn" data-filter="rugged"><span>Rugged</span><span class="filters__count">1</span></button><button type="button" class="filters__btn" data-filter="fuel"><span>Fuel monitoring</span><span class="filters__count">1</span></button><button type="button" class="filters__btn" data-filter="satellite"><span>Satellite</span><span class="filters__count">1</span></button></ul>
+      </div>
+      <div class="filters__group">
+        <p class="filters__legend">Need help?</p>
+        <p class="card__text mb-0">Tell us about your fleet and we will recommend the right
+          tracker for each vehicle, with installation handled by our own technicians.</p>
+        <a class="btn btn--outline btn--sm mt-3" href="quote.html">Ask an engineer</a>
+      </div>
+    </aside>
+      <div>
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <label class="sr-only" for="catalogue-search">Search trackers</label>
+          <input type="search" id="catalogue-search" data-search placeholder="Search by name, category or feature…">
+        </div>
+        <div class="shop__toolbar">
+          <p class="shop__meta mb-0" data-count><b>5</b> products</p>
+          <label class="sr-only" for="catalogue-sort">Sort products</label>
+          <select class="select" id="catalogue-sort" data-sort>
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+        <div class="grid grid--3" data-grid>
+      <article class="product reveal" id="afro-125" data-product
+               data-cat="advanced fuel" data-name="Afro 125"
+               data-price="1850.0" data-order="0"
+               data-search="afro 125 advanced trackers compact and efficient gps tracker a versatile 2g tracker with rs232 and rs485 interfaces, built for fuel monitoring and external data reading across every fleet size.">
+        <div class="product__media">
+          <span class="product__badge product__badge--green">Fuel ready</span>
+          <img class="product__img" src="assets/product-afro-125.webp" alt="Afro 125 GSM and wireless terminal tracker" loading="lazy">
+        </div>
+        <div class="product__body">
+          <p class="product__cat">Advanced Trackers</p>
+          <h3 class="product__name">Afro 125</h3>
+          <p class="product__text">A versatile 2G tracker with RS232 and RS485 interfaces, built for fuel monitoring and external data reading across every fleet size.</p>
+          <ul class="product__specs"><li><b>Connectivity</b><span>2G GSM / GNSS</span></li><li><b>Interfaces</b><span>RS232, RS485, 1-Wire</span></li><li><b>Protection</b><span>IP67 rated casing</span></li><li><b>Power</b><span>6–30 V DC, 1 A max</span></li><li><b>Backup</b><span>Internal Li-ion battery</span></li><li><b>Extras</b><span>Bluetooth, DUALCAM support</span></li></ul>
+          <div class="product__foot">
+            <p class="product__price mb-0">R1 850.00<small>Excl. installation</small></p>
+            <button type="button" class="product__add" data-add>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-add-label>Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" id="afro-230" data-product
+               data-cat="advanced" data-name="Afro 230"
+               data-price="1250.0" data-order="1"
+               data-search="afro 230 advanced trackers compact and efficient gps tracker a small, smart gps tracker featuring a water-resistant 2g design with flexible inputs — reliable, accurate and adaptable to varied fleet management needs.">
+        <div class="product__media">
+          <span class="product__badge product__badge--yellow">Best seller</span>
+          <img class="product__img" src="assets/product-afro-230.webp" alt="Afro 230 compact IP67 GPS tracker" loading="lazy">
+        </div>
+        <div class="product__body">
+          <p class="product__cat">Advanced Trackers</p>
+          <h3 class="product__name">Afro 230</h3>
+          <p class="product__text">A small, smart GPS tracker featuring a water-resistant 2G design with flexible inputs — reliable, accurate and adaptable to varied fleet management needs.</p>
+          <ul class="product__specs"><li><b>Connectivity</b><span>2G GSM / GNSS</span></li><li><b>Protection</b><span>IP67 rated casing</span></li><li><b>Antennas</b><span>High-gain GNSS and GSM</span></li><li><b>Backup</b><span>Integrated backup battery</span></li><li><b>Inputs</b><span>Configurable digital inputs</span></li><li><b>Use case</b><span>General fleet tracking</span></li></ul>
+          <div class="product__foot">
+            <p class="product__price mb-0">R1 250.00<small>Excl. installation</small></p>
+            <button type="button" class="product__add" data-add>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-add-label>Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" id="afro-920" data-product
+               data-cat="dual bluetooth" data-name="Afro 920"
+               data-price="1425.0" data-order="2"
+               data-search="afro 920 dual connectivity trackers compact and efficient gps tracker a compact 2g tracker for all fleet sizes, with bluetooth technology that extends the unit to external devices and operational accessories.">
+        <div class="product__media">
+          <span class="product__badge product__badge--green">Bluetooth</span>
+          <img class="product__img" src="assets/product-afro-920.webp" alt="Afro 920 GPS tracker with Bluetooth connectivity" loading="lazy">
+        </div>
+        <div class="product__body">
+          <p class="product__cat">Dual Connectivity Trackers</p>
+          <h3 class="product__name">Afro 920</h3>
+          <p class="product__text">A compact 2G tracker for all fleet sizes, with Bluetooth technology that extends the unit to external devices and operational accessories.</p>
+          <ul class="product__specs"><li><b>Connectivity</b><span>2G GSM / GNSS</span></li><li><b>Wireless</b><span>Bluetooth</span></li><li><b>Protection</b><span>IP67 rated casing</span></li><li><b>Antennas</b><span>High-gain GNSS and GSM</span></li><li><b>Backup</b><span>Integrated backup battery</span></li><li><b>Use case</b><span>Mixed fleet tracking</span></li></ul>
+          <div class="product__foot">
+            <p class="product__price mb-0">R1 425.00<small>Excl. installation</small></p>
+            <button type="button" class="product__add" data-add>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-add-label>Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" id="afro-965" data-product
+               data-cat="rugged" data-name="Afro 965"
+               data-price="1095.0" data-order="3"
+               data-search="afro 965 rugged trackers compact and efficient gps tracker a low-energy, water-resistant tracker made for motorcycles and other exposed assets, with a power-off sleep mode drawing barely 1 ma.">
+        <div class="product__media">
+          <span class="product__badge product__badge--green">Low energy</span>
+          <img class="product__img" src="assets/product-afro-965.webp" alt="Afro 965 rugged low-energy GPS tracker" loading="lazy">
+        </div>
+        <div class="product__body">
+          <p class="product__cat">Rugged Trackers</p>
+          <h3 class="product__name">Afro 965</h3>
+          <p class="product__text">A low-energy, water-resistant tracker made for motorcycles and other exposed assets, with a power-off sleep mode drawing barely 1 mA.</p>
+          <ul class="product__specs"><li><b>Connectivity</b><span>2G GSM / GNSS</span></li><li><b>Sleep current</b><span>Ultra-low 1 mA</span></li><li><b>Protection</b><span>IP67 rated casing</span></li><li><b>Backup</b><span>Integrated backup battery</span></li><li><b>Extras</b><span>External device connectivity</span></li><li><b>Use case</b><span>Motorcycles and plant</span></li></ul>
+          <div class="product__foot">
+            <p class="product__price mb-0">R1 095.00<small>Excl. installation</small></p>
+            <button type="button" class="product__add" data-add>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-add-label>Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" id="afrosat" data-product
+               data-cat="dual satellite" data-name="AfroSAT Duo"
+               data-price="3450.0" data-order="4"
+               data-search="afrosat duo dual connectivity trackers satellite solution with gsm failover complete mobile connectivity with a satellite network as fallback, designed for fleets that keep going where the cellular network stops.">
+        <div class="product__media">
+          <span class="product__badge product__badge--yellow">Satellite</span>
+          <img class="product__img" src="assets/product-afrosat.webp" alt="AfroSAT Duo satellite tracker with antenna" loading="lazy">
+        </div>
+        <div class="product__body">
+          <p class="product__cat">Dual Connectivity Trackers</p>
+          <h3 class="product__name">AfroSAT Duo</h3>
+          <p class="product__text">Complete mobile connectivity with a satellite network as fallback, designed for fleets that keep going where the cellular network stops.</p>
+          <ul class="product__specs"><li><b>Network</b><span>Iridium satellite + GSM</span></li><li><b>Coverage</b><span>Pole-to-pole</span></li><li><b>Fallback</b><span>Automatic GSM failover</span></li><li><b>Mounting</b><span>External antenna</span></li><li><b>Use case</b><span>Remote and cross-border</span></li><li><b>Support</b><span>Advanced technical support</span></li></ul>
+          <div class="product__foot">
+            <p class="product__price mb-0">R3 450.00<small>Excl. installation</small></p>
+            <button type="button" class="product__add" data-add>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-add-label>Add</span>
+            </button>
+          </div>
+        </div>
+      </article></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="basket" data-basket>
+  <span class="basket__label">Quote list</span>
+  <span class="basket__items" data-basket-items>0 items selected</span>
+  <button type="button" class="basket__clear" data-basket-clear>Clear</button>
+</div>
+<section class="section section--paper">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow">Product finder</p>
+        <h2><span class="tt-light">Not Sure Which</span> <span class="tt-strong">Tracker Fits?</span></h2>
+      </div>
+      <p class="lead">Answer three questions and we will shortlist the models that suit your
+        vehicles, your coverage and your budget.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3 class="step__title">What are you tracking?</h3>
+        <p class="step__text">Cars and bakkies, motorcycles, plant and equipment, or trailers
+          and assets that move without a driver.</p>
+      </article>
+      <article class="step reveal" style="--d:1">
+        <h3 class="step__title">Where does it travel?</h3>
+        <p class="step__text">City and provincial routes with reliable cellular coverage, or
+          remote areas that need satellite fallback.</p>
+      </article>
+      <article class="step reveal" style="--d:2">
+        <h3 class="step__title">What must you measure?</h3>
+        <p class="step__text">Location alone, fuel consumption, driver behaviour, or a
+          combination with external sensor inputs.</p>
+      </article>
+    </div>
+    <p class="mt-3"><a class="btn btn--green" href="quote.html">Get a tailored recommendation</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="footer__logo" aria-label="Afrotrack home">
+          <img src="assets/logo-lockup-white.png" alt="Afrotrack" width="897" height="185" loading="lazy">
+        </a>
+        <p class="footer__statement">
+          Fleet tracking, fuel management and security for operators across South Africa —
+          built for vehicles that cannot stop working.
+        </p>
+        <p class="footer__tagline">Track · Fuel · Secure</p>
+      </div>
+      <div><p class="footer__heading">Solutions</p><ul class="footer__list"><li><a href="solutions.html#tracking">Fleet Tracking</a></li><li><a href="solutions.html#fuel">Fuel Management</a></li><li><a href="solutions.html#security">Fleet Security</a></li><li><a href="solutions.html#driver">Driver Behaviour</a></li></ul></div><div><p class="footer__heading">Industries</p><ul class="footer__list"><li><a href="industries.html#logistics">Transport &amp; Logistics</a></li><li><a href="industries.html#rental">Rental &amp; Car Sharing</a></li><li><a href="industries.html#construction">Construction &amp; Plant</a></li><li><a href="industries.html#insurance">Insurance</a></li></ul></div><div><p class="footer__heading">Catalogue</p><ul class="footer__list"><li><a href="products.html#afro-125">Afro 125</a></li><li><a href="products.html#afro-230">Afro 230</a></li><li><a href="products.html#afro-920">Afro 920</a></li><li><a href="products.html#afrosat">AfroSAT Duo</a></li></ul></div><div><p class="footer__heading">Company</p><ul class="footer__list"><li><a href="about.html">About</a></li><li><a href="support.html">Support</a></li><li><a href="quote.html">Request a Quote</a></li><li><a href="/acp/sign-in.html">Customer Portal</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <p class="mb-0">© <span data-year>2026</span> Afrotrack. All rights reserved.</p>
+      <p class="mb-0">Maintained by Amalgamate+ · <a href="sitemap.html">Sitemap</a> · <a href="support.html">Support</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/afro.js" defer></script>
+</body>
+</html>

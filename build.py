@@ -1,10 +1,18 @@
-"""Build the three static Lockery client-review sites using only the standard library."""
+"""Build the static Lockery client-review sites.
+
+The Afrotrack site is designed in design/ and generated into site/afro/. The
+On the Move and ACP previews keep their existing structure.
+"""
 from html import escape
 from pathlib import Path
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site"
+DESIGN = ROOT / "design"
+
+sys.path.insert(0, str(DESIGN))
 
 # The designed On the Move homepage. It is edited in ../otml-static and copied into
 # otml-home/ so that CI, which only has this folder, can build it. Commit otml-home/.
@@ -30,6 +38,7 @@ def otml_home():
     html = html.replace('href="home-new.html"', 'href="index.html"')
     html = html.replace('<a href="faq.html">FAQ</a>', '<a href="journey.html">How it works</a>')
     (OUT / "otml" / "index.html").write_text(html, encoding="utf-8")
+
 
 ACP_UI = ROOT / "acp-ui"
 
@@ -74,7 +83,7 @@ def acp_ui():
     for asset in ("afrotrack-logo.png", "afrotrack-logo-white.png", "bg-3.jpg", "bg-otml.jpg"):
         shutil.copyfile(ACP_UI / asset, folder / asset)
     # Each company has its own dashboard, reached from its logo on the sign-in card.
-    for name in ("dashboard-afrotrack.html", "dashboard-otml.html"):
+    for name in ("dashboard-afrotrack.html", "dashboard-otml.html", "acp.css", "acp.js", "settings.js", "crm.js"):
         (folder / name).write_text((ACP_UI / name).read_text(encoding="utf-8"), encoding="utf-8")
     html = (ACP_UI / "dashboard.html").read_text(encoding="utf-8")
     for old, new in [
@@ -91,40 +100,6 @@ def acp_ui():
 
 # Each page has a title, purpose and proposed content sections.
 SITES = {
-    "afro": {
-        "name": "Afrotrack",
-        "intro": "Fleet tracking, fuel management and security for fleet operators.",
-        "pages": {
-            "index": ("Home", "Introduce the fleet package and guide visitors to a demo or quote.", [
-                ("Fleet package", "Tracking, fuel management and security in one overview."),
-                ("How it works", "Show the journey from vehicle data to alerts and reporting."),
-                ("Next steps", "Book a demo, request a quote or visit customer support.")]),
-            "solutions": ("Solutions", "Explain the problems each solution addresses.", [
-                ("GPS tracking", "Location, trip history and geofencing."),
-                ("Fuel management", "Fuel readings, refill and exception reporting."),
-                ("Fleet security", "Alerts, monitoring and safe response procedures.")]),
-            "industries": ("Industries", "Help buyers find relevant use cases.", [
-                ("Logistics and courier", "Visibility across delivery fleets."),
-                ("Rental and ride-hailing", "Vehicle utilisation and operational oversight."),
-                ("Construction and insurance", "Equipment visibility and risk reporting.")]),
-            "products": ("Products", "Present verified hardware specifications and datasheets.", [
-                ("Tracker catalogue", "Afro 125, 230, 920, AfroSAT Duo and 965. Specifications require approval."),
-                ("Product finder", "Choose asset type and required features to compare options.")]),
-            "pricing": ("Pricing", "Explain packages or request a tailored estimate.", [
-                ("Package comparison", "Publish approved prices and inclusions when available."),
-                ("Fleet quote", "Collect fleet size, needs and region in the next phase.")]),
-            "about": ("About", "Build confidence with verified company information.", [
-                ("Company story", "History, regional presence and service approach."),
-                ("Customer stories", "Publish approved testimonials and logos with permission.")]),
-            "support": ("Support", "Direct existing customers to help.", [
-                ("Customer portal", "Add the verified existing portal and app links."),
-                ("Help centre", "Installation guidance, FAQs and WhatsApp contact.")]),
-            "quote": ("Request a quote", "Preview the guided sales enquiry.", [
-                ("Fleet", "Vehicle types and fleet size."),
-                ("Requirements", "Tracking, fuel, security and country or installation site."),
-                ("Contact", "Name, company and preferred contact method. Submission is planned.")]),
-        },
-    },
     "otml": {
         "name": "On the Move Laundry",
         "intro": "Laundry care with convenient collection and delivery.",
@@ -188,6 +163,106 @@ SITES = {
     },
 }
 
+
+def afro_site():
+    """Generate the designed Afrotrack site into site/afro."""
+    import catalogue
+    import chrome
+    import home
+    import pages
+
+    folder = OUT / "afro"
+    (folder / "assets").mkdir(parents=True, exist_ok=True)
+
+    # Static assets.
+    for name in ("afro.css", "afro.js"):
+        shutil.copyfile(DESIGN / name, folder / "assets" / name)
+    for asset in (ROOT / "assets").iterdir():
+        if asset.is_file():
+            shutil.copyfile(asset, folder / "assets" / asset.name)
+
+    body = "".join([
+        home.hero(),
+        home.marquee(),
+        home.points_section(),
+        home.stats_section(),
+        home.industries_section(),
+        home.story_section(),
+        home.quotes_section(),
+        home.cta_section(),
+    ])
+    (folder / "index.html").write_text(chrome.page_shell(
+        "Fleet Tracking, Fuel Management & Security",
+        "Afrotrack keeps track of your vehicle anytime, anywhere — real-time GPS tracking, "
+        "fuel management, remote immobilisation and driver behaviour for South African fleets.",
+        "home", body), encoding="utf-8")
+
+    products_body = chrome.page_hero(
+        "Catalogue",
+        '<span class="tt-light">The Right Tracker</span> <span class="tt-strong">For Every Fleet.</span>',
+        "Five purpose-built trackers, each with published specifications. Filter by what you "
+        "track, then build a quote request from your selection.",
+        [("Home", "index.html"), ("Catalogue", None)],
+        ("quote.html", "Request a quote"),
+    ) + catalogue.catalogue() + catalogue.finder()
+    (folder / "products.html").write_text(chrome.page_shell(
+        "Tracker Catalogue",
+        "Compare Afrotrack trackers — Afro 125, Afro 230, Afro 920, Afro 965 and AfroSAT Duo — "
+        "with published specifications and a quote builder.",
+        "products", products_body), encoding="utf-8")
+
+    for slug, title, description, current, body in [
+        ("solutions", "Solutions",
+         "Fleet tracking, fuel management, fleet security and driver behaviour — one platform.",
+         "solutions", pages.solutions()),
+        ("industries", "Industries",
+         "Afrotrack for logistics, rental, construction, insurance, mining and public fleets.",
+         "industries", pages.industries()),
+        ("pricing", "Pricing",
+         "Clear per-vehicle subscriptions for Afrotrack, including hardware, data and support.",
+         "pricing", pages.pricing()),
+        ("about", "About",
+         "Afrotrack designs and installs fleet tracking hardware in South Africa for South Africa.",
+         "about", pages.about()),
+        ("support", "Support",
+         "Installation, troubleshooting and day-to-day support for Afrotrack customers.",
+         "support", pages.support()),
+        ("quote", "Request a Quote",
+         "Tell us about your fleet and get a tailored Afrotrack recommendation and price.",
+         "about", pages.quote()),
+    ]:
+        (folder / f"{slug}.html").write_text(chrome.page_shell(
+            title, description, current, body), encoding="utf-8")
+
+    # Sitemap.
+    sitemap = chrome.page_hero(
+        "Sitemap", "Everything on this site.",
+        "A complete list of the pages available in this preview.",
+        [("Home", "index.html"), ("Sitemap", None)],
+    ) + '''
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <a class="card" href="index.html"><h3 class="card__title">Home</h3><p class="card__text">The overview of what Afrotrack does and who it is built for.</p></a>
+      <a class="card" href="solutions.html"><h3 class="card__title">Solutions</h3><p class="card__text">Tracking, fuel, security and driver behaviour in detail.</p></a>
+      <a class="card" href="industries.html"><h3 class="card__title">Industries</h3><p class="card__text">How the platform is configured for different sectors.</p></a>
+      <a class="card" href="products.html"><h3 class="card__title">Catalogue</h3><p class="card__text">Every tracker, with specifications and a quote builder.</p></a>
+      <a class="card" href="pricing.html"><h3 class="card__title">Pricing</h3><p class="card__text">Per-vehicle subscriptions and what each plan includes.</p></a>
+      <a class="card" href="about.html"><h3 class="card__title">About</h3><p class="card__text">Our story, our standards and how we work.</p></a>
+      <a class="card" href="support.html"><h3 class="card__title">Support</h3><p class="card__text">Installation, the customer portal and getting help.</p></a>
+      <a class="card" href="quote.html"><h3 class="card__title">Request a quote</h3><p class="card__text">Tell us about your fleet and get a tailored recommendation.</p></a>
+    </div>
+  </div>
+</section>'''
+    (folder / "sitemap.html").write_text(chrome.page_shell(
+        "Sitemap", "Every page available in the Afrotrack preview.", "home", sitemap), encoding="utf-8")
+
+    # The shared design guide stays reachable at /design-system/.
+    guide = folder / "design-system"
+    guide.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "design-system" / "index.html", guide / "index.html")
+
+
 def page(site, slug, title, purpose, sections):
     nav = "".join(f'<li><a {"aria-current=page " if key == slug else ""}href="{key}.html">{escape(data[0])}</a></li>'
                   for key, data in site["pages"].items())
@@ -201,6 +276,7 @@ def page(site, slug, title, purpose, sections):
 <p class="brand">{escape(site["name"])}</p><nav aria-label="Pages"><ul>{nav}<li><a href="sitemap.html">Sitemap</a></li></ul></nav></header>
 <main><h1>{escape(title)}</h1><p>{escape(purpose)}</p>{cards}</main>
 <footer>Review preview · No live submissions or authentication</footer></body></html>'''
+
 
 def build():
     sync_sources()
@@ -218,10 +294,13 @@ def build():
         guide = folder / "design-system"
         guide.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "design-system" / "index.html", guide / "index.html")
+    afro_site()
     otml_home()
     acp_ui()
-    links = "".join(f'<li><a href="{key}/index.html">{escape(site["name"])}</a></li>' for key, site in SITES.items())
+    links = "".join(f'<li><a href="{key}/index.html">{escape(site["name"])}</a></li>'
+                    for key, site in list(SITES.items()) + [("afro", {"name": "Afrotrack"})])
     (OUT / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Lockery review</title><h1>Lockery client review</h1><ul>{links}</ul></html>', encoding="utf-8")
+
 
 if __name__ == "__main__":
     build()

@@ -5,62 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sign in | ACP</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--night:#14161d;--ivory:#f6f3ec;--ink:#1d2029;--muted:#656874;--line:#d9d4c8;--brass:#c3a66f;--brass-dark:#765c27}
+:root{
+  --green:#0d763c;--green-deep:#075a2d;--yellow:#fdb514;--red:#ed1c24;
+  --ink:#192a30;--muted:#5b6b70;--line:#dde3e1;--paper:#f7f8f6;--white:#fff;
+  --night:#0e1a17;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ivory);background:radial-gradient(120% 90% at 50% 0%,#2a2e3b,var(--night) 70%);font:15px/1.6 Manrope,"Segoe UI",Arial,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-header,main,footer{position:relative}
-header{display:flex;align-items:center;gap:12px;padding:24px 32px}
-.seal{width:38px;height:38px}
-.mark{font-weight:700;letter-spacing:.02em}
-main{flex:1;display:grid;place-items:center;padding:16px}
-.card{width:min(440px,100%);background:var(--ivory);color:var(--ink);border-radius:220px 220px 18px 18px;padding:76px 44px 36px;box-shadow:0 40px 90px #0008;text-align:center}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--white);background:var(--night);font:15px/1.6 Manrope,"Segoe UI",Arial,sans-serif}
+/* The photo sits under a dark wash so the form stays the focus. */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(180deg,rgba(10,22,19,.9) 0%,rgba(10,22,19,.82) 45%,rgba(8,17,15,.92) 100%),
+    url("bg-3.jpg");
+  background-size:cover;background-position:center 42%;background-repeat:no-repeat;
+  filter:saturate(.75);
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.75}
+header,main,footer{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:12px;padding:22px 30px}
+header img{height:34px;width:auto;display:block}
+header .rule{height:20px;width:1px;background:#ffffff33}
+header .mark{font-weight:800;font-size:15px;letter-spacing:.06em}
+main{flex:1;display:grid;place-items:center;padding:20px 16px 28px}
+.card{
+  width:min(460px,100%);background:var(--white);color:var(--ink);
+  border-radius:16px;padding:0 0 34px;overflow:hidden;
+  box-shadow:0 30px 70px #00000059;border:1px solid #ffffff1a;
+}
 .card.in{animation:rise .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}
-.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-h1{font:600 40px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
-p{margin:0 0 22px;color:var(--muted)}
-form{text-align:left}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.card.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.card-top{height:6px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--yellow) 33.3% 66.6%,var(--red) 66.6% 100%)}
+.logos{display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 24px 6px;flex-wrap:wrap}
+.logos .pick{display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid transparent;border-radius:11px;background:none;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.logos .pick:hover{border-color:var(--line);background:var(--paper)}
+.logos .pick[aria-pressed="true"]{border-color:var(--green);background:var(--paper);box-shadow:0 0 0 3px #0d763c1f}
+.logos img{max-height:46px;width:auto;display:block}
+.logos .afro{max-width:178px}
+.logos .otml{max-width:126px}
+.logos .sep{width:1px;align-self:stretch;background:var(--line)}
+.hint{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.lockups{text-align:center;padding:14px 24px 0}
+.lockups p{margin:0}
+.lockups .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.lockups h1{font:800 25px/1.25 Manrope,"Segoe UI",sans-serif;margin:6px 0 4px;letter-spacing:-.01em}
+.lockups .sub{color:var(--muted);font-size:14px;margin:0}
+form{padding:22px 34px 0;text-align:left}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-input{width:100%;font:inherit;color:inherit;background:#fff;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
-:focus-visible{outline:3px solid var(--brass-dark);outline-offset:2px}
+input{width:100%;font:inherit;color:inherit;background:var(--paper);padding:12px 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;transition:border-color .18s,box-shadow .18s}
+input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #0d763c1f;background:var(--white)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .pw{position:relative}
-.pw input{padding-right:70px}
+.pw input{padding-right:72px}
 .peek{position:absolute;right:6px;top:5px;border:0;background:none;font:700 12px Manrope,sans-serif;color:var(--muted);padding:10px;cursor:pointer}
+.peek:hover{color:var(--green)}
 .boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.boxes input{text-align:center;font-size:22px;padding:10px 0}
-.go{width:100%;border:0;border-radius:99px;padding:15px;font:700 15px Manrope,"Segoe UI",sans-serif;background:var(--ink);color:var(--ivory);cursor:pointer;transition:transform .2s,box-shadow .2s}
-.go:hover{transform:translateY(-2px);box-shadow:0 12px 24px #1d202955}
-.go[disabled]{cursor:wait;opacity:.8}
-.go[disabled]::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid #ffffff55;border-top-color:var(--brass);border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+.boxes input{text-align:center;font-size:22px;padding:10px 0;margin-bottom:14px;font-weight:700}
+.go{width:100%;border:0;border-radius:10px;padding:15px;font:800 15px Manrope,"Segoe UI",sans-serif;background:var(--green);color:var(--white);cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.go:hover{background:var(--green-deep);transform:translateY(-1px);box-shadow:0 10px 22px #0d763c40}
+.go[disabled]{cursor:wait;opacity:.85}
+.go[disabled]::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid #ffffff59;border-top-color:var(--yellow);border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.link{display:inline-block;margin-top:16px;color:var(--brass-dark);font-weight:700}
+.link{display:inline-block;margin-top:16px;color:var(--green);font-weight:700;text-decoration:none}
+.link:hover{text-decoration:underline}
 .center{text-align:center}
-.error{color:#9d2b22;font-weight:700;font-size:13px;margin:0 0 10px}
+.error{color:#c0211f;font-weight:700;font-size:13px;margin:0 0 10px}
 .error:empty{display:none}
-.tick{width:76px;height:76px;margin:0 auto 18px;display:block;fill:none;stroke:var(--brass-dark);stroke-width:3;stroke-linecap:round}
+.tick{width:70px;height:70px;margin:20px auto 6px;display:block;fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tick path,.tick circle{stroke-dasharray:240;animation:draw 1s ease forwards}
 @keyframes draw{from{stroke-dashoffset:240}}
-footer{text-align:center;font-size:13px;color:#b9bbc4;padding:20px}
+footer{text-align:center;font-size:12.5px;color:#9fb4ad;padding:16px 20px 22px}
 [hidden]{display:none!important}
-@media(max-width:520px){header{padding:18px}.card{border-radius:120px 120px 16px 16px;padding:52px 22px 28px}h1{font-size:34px}.boxes{gap:5px}}
+@media(max-width:560px){
+  header{padding:16px 18px}
+  header img{height:28px}
+  .card{padding-bottom:26px;border-radius:14px}
+  .logos{gap:16px;padding:22px 18px 4px}
+  .logos .afro{max-width:150px}
+  .logos .otml{max-width:104px}
+  .logos .sep{display:none}
+  .lockups h1{font-size:21px}
+  form{padding:20px 22px 0}
+  .boxes{gap:5px}
+}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="threads" aria-hidden="true"></canvas>
 <header>
-  <svg class="seal" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2"><circle cx="15" cy="20" r="11" stroke="#f6f3ec"/><circle cx="25" cy="20" r="11" stroke="#c3a66f"/></svg>
+  <img src="afrotrack-logo-white.png" alt="Afrotrack">
+  <span class="rule"></span>
   <span class="mark">ACP</span>
 </header>
 <main>
   <div class="card in" id="card">
+    <div class="card-top"></div>
     <svg class="tick" id="tick" viewBox="0 0 76 76" aria-hidden="true" hidden><circle cx="38" cy="38" r="34"/><path d="M23 39l10 10 21-22"/></svg>
-    <h1 id="title">Welcome back</h1>
-    <p id="sub" aria-live="polite">Sign in to your workspace.</p>
+    <div class="logos" role="group" aria-label="Choose your company">
+      <button type="button" class="pick afro" data-company="afro" aria-pressed="true">
+        <img class="afro" src="afrotrack-logo.png" alt="Afrotrack">
+      </button>
+      <span class="sep"></span>
+      <button type="button" class="pick otml" data-company="otml" aria-pressed="false">
+        <img class="otml" src="logo.png" alt="On the Move Laundry">
+      </button>
+    </div>
+    <div class="lockups">
+      <p class="eyebrow">Shared workspace</p>
+      <h1 id="title">Welcome back</h1>
+      <p class="sub" id="sub" aria-live="polite">Sign in to your workspace.</p>
+    </div>
+    <p class="hint" id="hint" hidden></p>
 
     <form data-screen="signin" novalidate>
       <label for="email">Work email</label>
@@ -89,7 +148,9 @@ footer{text-align:center;font-size:13px;color:#b9bbc4;padding:20px}
     </form>
 
     <div data-screen="sent" hidden>
-      <a class="link" href="#reset">Preview the reset screen</a><br><a class="link" href="#signin">Back to sign in</a>
+      <div class="center" style="padding:0 34px">
+        <a class="link" href="#reset" style="margin-top:0">Preview the reset screen</a><br><a class="link" href="#signin">Back to sign in</a>
+      </div>
     </div>
 
     <form data-screen="reset" novalidate hidden>
@@ -101,9 +162,9 @@ footer{text-align:center;font-size:13px;color:#b9bbc4;padding:20px}
       <button class="go">Save new password</button>
     </form>
 
-    <div data-screen="done" hidden><a class="link" href="#signin">Sign in</a></div>
-    <div data-screen="signedout" hidden><a class="link" href="#signin">Sign in again</a></div>
-    <div data-screen="expired" hidden><a class="link" href="#signin">Sign in again</a></div>
+    <div data-screen="done" hidden><div class="center" style="padding:0 34px"><a class="link" href="#signin">Sign in</a></div></div>
+    <div data-screen="signedout" hidden><div class="center" style="padding:0 34px"><a class="link" href="#signin">Sign in again</a></div></div>
+    <div data-screen="expired" hidden><div class="center" style="padding:0 34px"><a class="link" href="#signin">Sign in again</a></div></div>
   </div>
 </main>
 <footer>Design preview. Nothing is checked, sent or saved. Don't type a real password.</footer>
@@ -120,6 +181,23 @@ const screens={
   expired:["Session expired","You were away for a while, so we signed you out."]
 };
 const card=$("#card"),boxes=$(".boxes");
+const companies={
+  afro:{name:"Afrotrack",dash:"dashboard-afrotrack.html",email:"name@afrotrack.co.za"},
+  otml:{name:"On the Move Laundry",dash:"dashboard-otml.html",email:"name@otml.co.za"}
+};
+let company="afro";
+const pick=$$(".pick");
+function setCompany(k,quiet){
+  company=companies[k]?k:"afro";
+  pick.forEach(b=>b.setAttribute("aria-pressed",b.dataset.company===company));
+  const c=companies[company];
+  $("#email").placeholder=c.email;$("#femail").placeholder=c.email;
+  const h=$("#hint");
+  h.textContent="Signing in to "+c.name+". Pick a logo above to switch.";
+  h.hidden=false;
+  if(!quiet)replay("in");
+}
+pick.forEach(b=>b.onclick=()=>setCompany(b.dataset.company));
 boxes.innerHTML=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit ${i+1}">`).join("");
 const digits=$$(".boxes input");
 digits.forEach((d,i)=>{
@@ -132,10 +210,11 @@ function show(){
   const key=screens[location.hash.slice(1)]?location.hash.slice(1):"signin";
   $$("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==key);
   $("#title").textContent=screens[key][0];$("#sub").textContent=screens[key][1];
-  $("#tick").toggleAttribute("hidden",!["sent","done","signedout"].includes(key));
+  const tick=$("#tick");if(tick)tick.toggleAttribute("hidden",!["sent","done","signedout"].includes(key));
   $$(".error").forEach(e=>e.textContent="");
   $$("input[type=password],.boxes input").forEach(i=>i.value="");
   $$(".go").forEach(b=>b.disabled=false);
+  setCompany(company,true);
   replay("in");
 }
 addEventListener("hashchange",()=>{show();const f=$("[data-screen]:not([hidden]) input");if(f)f.focus()});
@@ -150,7 +229,7 @@ $$("form").forEach(form=>form.onsubmit=e=>{
     to("code");
   }else if(s==="code"){
     if(digits.some(d=>!d.value))return fail("Enter all 6 digits.");
-    form.querySelector(".go").disabled=true;setTimeout(()=>location.href="dashboard.html",800);
+    form.querySelector(".go").disabled=true;setTimeout(()=>location.href=companies[company].dash,800);
   }else if(s==="forgot"){
     if(!email($("#femail").value))return fail("Enter an email address, like name@company.co.za.");
     to("sent");
@@ -172,7 +251,7 @@ function paint(t){
       const y=c.height*.62+Math.sin(px/260+t/4200+n*.32)*c.height*.16+Math.sin(px/110-t/3100+n*.2)*18+(n-7)*11;
       px?x.lineTo(px,y):x.moveTo(px,y);
     }
-    x.strokeStyle=n%2?"rgba(195,166,111,.28)":"rgba(246,243,236,.14)";x.stroke();
+    x.strokeStyle=n%2?"rgba(253,181,20,.26)":"rgba(255,255,255,.13)";x.stroke();
   }
   if(!calm)requestAnimationFrame(paint);
 }

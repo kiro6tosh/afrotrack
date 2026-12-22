@@ -43,6 +43,16 @@ def sync_sources():
         if source.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+    # The sign-in background is authored as a PNG at the project root. It is
+    # re-encoded as a JPEG for the web so the page stays light.
+    background = ROOT.parent / "bg-3.png"
+    if background.is_file():
+        try:
+            from PIL import Image
+        except ImportError:
+            return
+        with Image.open(background) as image:
+            image.convert("RGB").save(ACP_UI / "bg-3.jpg", "JPEG", quality=82, optimize=True, progressive=True)
 
 
 def acp_ui():
@@ -52,6 +62,11 @@ def acp_ui():
     for name in ("index.html", "sign-in.html"):
         (folder / name).write_text(login, encoding="utf-8")
     shutil.copyfile(OTML_HOME / "otml pics" / "OnTheMove-Laundry-Logo 200.png", folder / "logo.png")
+    for asset in ("afrotrack-logo.png", "afrotrack-logo-white.png", "bg-3.jpg"):
+        shutil.copyfile(ACP_UI / asset, folder / asset)
+    # Each company has its own dashboard, reached from its logo on the sign-in card.
+    for name in ("dashboard-afrotrack.html", "dashboard-otml.html"):
+        (folder / name).write_text((ACP_UI / name).read_text(encoding="utf-8"), encoding="utf-8")
     html = (ACP_UI / "dashboard.html").read_text(encoding="utf-8")
     for old, new in [
         ("../otml-static/otml%20pics/OnTheMove-Laundry-Logo%20200.png", "logo.png"),

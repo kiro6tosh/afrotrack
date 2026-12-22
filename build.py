@@ -53,6 +53,15 @@ def sync_sources():
             return
         with Image.open(background) as image:
             image.convert("RGB").save(ACP_UI / "bg-3.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+    # On the Move Laundry brings its own photo for the sign-in background.
+    otml_photo = ROOT.parent / "otml-static" / "otml pics" / "drivers at work.jpeg"
+    if otml_photo.is_file():
+        try:
+            from PIL import Image
+        except ImportError:
+            return
+        with Image.open(otml_photo) as image:
+            image.convert("RGB").save(ACP_UI / "bg-otml.jpg", "JPEG", quality=82, optimize=True, progressive=True)
 
 
 def acp_ui():
@@ -62,7 +71,7 @@ def acp_ui():
     for name in ("index.html", "sign-in.html"):
         (folder / name).write_text(login, encoding="utf-8")
     shutil.copyfile(OTML_HOME / "otml pics" / "OnTheMove-Laundry-Logo 200.png", folder / "logo.png")
-    for asset in ("afrotrack-logo.png", "afrotrack-logo-white.png", "bg-3.jpg"):
+    for asset in ("afrotrack-logo.png", "afrotrack-logo-white.png", "bg-3.jpg", "bg-otml.jpg"):
         shutil.copyfile(ACP_UI / asset, folder / asset)
     # Each company has its own dashboard, reached from its logo on the sign-in card.
     for name in ("dashboard-afrotrack.html", "dashboard-otml.html"):

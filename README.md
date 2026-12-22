@@ -12,6 +12,8 @@ Run `docker build -t lockery-preview .`. The container listens on port 8080 and 
 
 ## Delivery
 
-The GitHub workflow tests the HTML links and builds the container on pull requests. Pushes to main publish an image to GHCR. Deployment is enabled only after configuring the restricted server deployment identity, `PREVIEW_SSH_KEY`, `PREVIEW_SSH_HOST_KEY` and the repository variable `PREVIEW_DEPLOY_ENABLED=true`. The SSH host key secret must contain the verified known_hosts entry for 156.38.234.154. Never commit private keys.
+The GitHub workflow tests the HTML links, builds the container and checks the virtual hosts on pull requests. Pushes to main publish an image to GHCR. The gated deployment step sends the generated static sites to the server with the unprivileged `deploy` account and switches a release symlink. Caddy serves the files from a read-only mount.
 
-The server deployment command must accept only an image digest from this repository and run the preview container with restricted privileges. Keep the server-side command and credentials outside this repository's writable deployment files.
+The deployment gate is `PREVIEW_DEPLOY_ENABLED=true`. Before enabling it, configure the repository secrets `PREVIEW_SSH_KEY` and `PREVIEW_SSH_HOST_KEY`. The host-key secret should contain the verified `known_hosts` entry for `156.38.234.154`. The private key belongs to a dedicated non-root deploy account and must never be committed.
+
+At present, CI and image publishing pass. A one-time static preview release is live on Afrotrack and OTML. Continuous deployment remains disabled until the deployment secrets are added and the gate is enabled.

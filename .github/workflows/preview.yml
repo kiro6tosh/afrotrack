@@ -1,0 +1,56 @@
+name: Lockery client previews
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test static sites
+        run: python3 -m unittest -v
+      - name: Build container
+        run: docker build -t lockery-preview:test .
+      - name: Test virtual hosts
+        run: |
+          docker run -d --name preview -p 127.0.0.1:18080:8080 lockery-preview:test
+          trap 'docker rm -f preview' EXIT
+          for host in afro.afrotrack.co.za otml.afrotrack.co.za acp.afrotrack.co.za; do
+            curl --fail --retry 10 --retry-connrefused -H "Host: $host" http://127.0.0.1:18080/ > /dev/null
+            curl --fail -H "Host: $host" http://127.0.0.1:18080/sitemap.html > /dev/null
+          done
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Publish image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 build.py
+          image="ghcr.io/${OWNER,,}/afrotrack"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$image:$GITHUB_SHA" .
+          docker push "$image:$GITHUB_SHA"
+          docker inspect --format='{{index .RepoDigests 0}}' "$image:$GITHUB_SHA" > image-ref.txt
+          echo "IMAGE_REF=$(cat image-ref.txt)" >> "$GITHUB_ENV"
+      - name: Deploy approved image
+        if: vars.PREVIEW_DEPLOY_ENABLED == 'true'
+        env:
+          SSH_KEY: ${{ secrets.PREVIEW_SSH_KEY }}
+          SSH_HOST_KEY: ${{ secrets.PREVIEW_SSH_HOST_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/preview_key
+          printf '%s\n' "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/preview_key ~/.ssh/known_hosts
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -i ~/.ssh/preview_key preview-deploy@156.38.234.154 "$IMAGE_REF"

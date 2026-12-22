@@ -23,11 +23,7 @@ body::before{
   filter:saturate(.75);
 }
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.75}
-header,main,footer{position:relative;z-index:2}
-header{display:flex;align-items:center;gap:12px;padding:22px 30px}
-header img{height:34px;width:auto;display:block}
-header .rule{height:20px;width:1px;background:#ffffff33}
-header .mark{font-weight:800;font-size:15px;letter-spacing:.06em}
+main,footer{position:relative;z-index:2}
 main{flex:1;display:grid;place-items:center;padding:20px 16px 28px}
 .card{
   width:min(460px,100%);background:var(--white);color:var(--ink);
@@ -40,20 +36,24 @@ main{flex:1;display:grid;place-items:center;padding:20px 16px 28px}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .card-top{height:6px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--yellow) 33.3% 66.6%,var(--red) 66.6% 100%)}
 .logos{display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 24px 6px;flex-wrap:wrap}
-.logos .pick{display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid transparent;border-radius:11px;background:none;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
-.logos .pick:hover{border-color:var(--line);background:var(--paper)}
-.logos .pick[aria-pressed="true"]{border-color:var(--green);background:var(--paper);box-shadow:0 0 0 3px #0d763c1f}
+.logos .pick{display:flex;align-items:center;justify-content:center;padding:10px 14px;border:0;border-radius:12px;background:none;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
+.logos .pick:hover{background:var(--paper)}
+.logos .pick:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* The active logo gets a soft plate well behind it, clear of the artwork. */
+.logos .pick[aria-pressed="true"]{background:var(--paper);box-shadow:0 2px 10px #0d763c1f}
+.logos .pick[aria-pressed="true"]::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:6px;width:26px;height:3px;border-radius:99px;background:var(--green)}
+.logos .pick[aria-pressed="true"]{position:relative}
 .logos img{max-height:46px;width:auto;display:block}
 .logos .afro{max-width:178px}
 .logos .otml{max-width:126px}
 .logos .sep{width:1px;align-self:stretch;background:var(--line)}
 .hint{font-size:12.5px;color:var(--muted);margin:0 0 16px}
-.lockups{text-align:center;padding:14px 24px 0}
+.lockups{text-align:center;padding:18px 24px 0}
 .lockups p{margin:0}
-.lockups .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-.lockups h1{font:800 25px/1.25 Manrope,"Segoe UI",sans-serif;margin:6px 0 4px;letter-spacing:-.01em}
-.lockups .sub{color:var(--muted);font-size:14px;margin:0}
-form{padding:22px 34px 0;text-align:left}
+.lockups h1{font:800 25px/1.25 Manrope,"Segoe UI",sans-serif;margin:0}
+.lockups .sub:empty{display:none}
+.lockups .sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+form{padding:24px 34px 0;text-align:left}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
 input{width:100%;font:inherit;color:inherit;background:var(--paper);padding:12px 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;transition:border-color .18s,box-shadow .18s}
 input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #0d763c1f;background:var(--white)}
@@ -80,8 +80,6 @@ input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #0d763c1f;b
 footer{text-align:center;font-size:12.5px;color:#9fb4ad;padding:16px 20px 22px}
 [hidden]{display:none!important}
 @media(max-width:560px){
-  header{padding:16px 18px}
-  header img{height:28px}
   .card{padding-bottom:26px;border-radius:14px}
   .logos{gap:16px;padding:22px 18px 4px}
   .logos .afro{max-width:150px}
@@ -96,11 +94,6 @@ footer{text-align:center;font-size:12.5px;color:#9fb4ad;padding:16px 20px 22px}
 </head>
 <body>
 <canvas id="threads" aria-hidden="true"></canvas>
-<header>
-  <img src="afrotrack-logo-white.png" alt="Afrotrack">
-  <span class="rule"></span>
-  <span class="mark">ACP</span>
-</header>
 <main>
   <div class="card in" id="card">
     <div class="card-top"></div>
@@ -115,11 +108,9 @@ footer{text-align:center;font-size:12.5px;color:#9fb4ad;padding:16px 20px 22px}
       </button>
     </div>
     <div class="lockups">
-      <p class="eyebrow">Shared workspace</p>
       <h1 id="title">Welcome back</h1>
-      <p class="sub" id="sub" aria-live="polite">Sign in to your workspace.</p>
+      <p class="sub" id="sub" aria-live="polite"></p>
     </div>
-    <p class="hint" id="hint" hidden></p>
 
     <form data-screen="signin" novalidate>
       <label for="email">Work email</label>
@@ -192,9 +183,6 @@ function setCompany(k,quiet){
   pick.forEach(b=>b.setAttribute("aria-pressed",b.dataset.company===company));
   const c=companies[company];
   $("#email").placeholder=c.email;$("#femail").placeholder=c.email;
-  const h=$("#hint");
-  h.textContent="Signing in to "+c.name+". Pick a logo above to switch.";
-  h.hidden=false;
   if(!quiet)replay("in");
 }
 pick.forEach(b=>b.onclick=()=>setCompany(b.dataset.company));
@@ -209,7 +197,9 @@ function replay(name){card.classList.remove("in","shake");void card.offsetWidth;
 function show(){
   const key=screens[location.hash.slice(1)]?location.hash.slice(1):"signin";
   $$("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==key);
-  $("#title").textContent=screens[key][0];$("#sub").textContent=screens[key][1];
+  $("#title").textContent=screens[key][0];
+  $("#sub").textContent=key==="signin"?"":screens[key][1];
+  $("#title").style.display=key==="signin"?"none":"";
   const tick=$("#tick");if(tick)tick.toggleAttribute("hidden",!["sent","done","signedout"].includes(key));
   $$(".error").forEach(e=>e.textContent="");
   $$("input[type=password],.boxes input").forEach(i=>i.value="");

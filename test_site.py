@@ -33,6 +33,9 @@ class SiteTests(unittest.TestCase):
                 parser.feed(file.read_text(encoding="utf-8"))
                 self.assertEqual(parser.headings, 1, str(file))
                 for target in parser.targets:
+                    target = target.split("#")[0]
+                    if not target or ":" in target:  # same page, web, phone or email link
+                        continue
                     self.assertTrue((folder / target).is_file(), f"{file}: {target}")
 
     def test_sitemap_covers_every_page(self):

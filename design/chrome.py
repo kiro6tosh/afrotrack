@@ -30,6 +30,7 @@ ICONS = {
     "building": '<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/>',
     "truck": '<path d="M2 6.5A1.5 1.5 0 0 1 3.5 5H14v11H2V6.5Z"/><path d="M14 9h4l4 3.5V16h-8V9Z"/><circle cx="7" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/>',
     "hammer": '<path d="M14 4l6 6-3 3-6-6 3-3Z"/><path d="M11 7L3 15v4h4l8-8"/>',
+    "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9l-1.5 2.5L21 12"/><path d="M17 12v3"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',

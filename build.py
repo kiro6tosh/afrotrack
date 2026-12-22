@@ -47,7 +47,6 @@ def sync_sources():
     """Copy files edited outside this folder, when present, so CI has them too."""
     for source, target in [
         (ROOT.parent / "design-system" / "index.html", ROOT / "design-system" / "index.html"),
-        (ROOT.parent / "landing-preview" / "index.html", ACP_UI / "dashboard.html"),
     ]:
         if source.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -74,8 +73,9 @@ def sync_sources():
 
 
 def acp_ui():
-    """Replace the ACP wireframes with the designed sign-in screens and dashboard."""
+    """Build the designed ACP sign-in screen and company dashboards."""
     folder = OUT / "acp"
+    folder.mkdir(parents=True, exist_ok=True)
     login = (ACP_UI / "login.html").read_text(encoding="utf-8")
     for name in ("index.html", "sign-in.html"):
         (folder / name).write_text(login, encoding="utf-8")
@@ -85,17 +85,10 @@ def acp_ui():
     # Each company has its own dashboard, reached from its logo on the sign-in card.
     for name in ("dashboard-afrotrack.html", "dashboard-otml.html", "acp.css", "acp.js", "settings.js", "crm.js"):
         (folder / name).write_text((ACP_UI / name).read_text(encoding="utf-8"), encoding="utf-8")
-    html = (ACP_UI / "dashboard.html").read_text(encoding="utf-8")
-    for old, new in [
-        ("../otml-static/otml%20pics/OnTheMove-Laundry-Logo%20200.png", "logo.png"),
-        ("../afrotrack-static/index.html", "../afro/index.html"),
-        ("../otml-static/index.html", "../otml/index.html"),
-        ('<span class="who">Signed in as staff member</span>', '<a class="who" href="sign-in.html#signedout">Sign out</a>'),
-        # On the acp hostname the other sites are not under the same root.
-        ("</body>", '<script>if(location.hostname.startsWith("acp."))document.querySelectorAll(".site").forEach(a=>a.href=a.getAttribute("href").includes("afro")?"https://afro.afrotrack.co.za/":"https://otml.afrotrack.co.za/")</script></body>'),
-    ]:
-        html = html.replace(old, new)
-    (folder / "dashboard.html").write_text(html, encoding="utf-8")
+    # The shared design guide stays reachable at /design-system/.
+    guide = folder / "design-system"
+    guide.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "design-system" / "index.html", guide / "index.html")
 
 
 # Each page has a title, purpose and proposed content sections.
@@ -130,35 +123,6 @@ SITES = {
             "contact": ("Contact", "Provide approved support channels and service areas.", [
                 ("Email", "info@otml.co.za, subject to confirmation."),
                 ("Service area", "Confirm pickup coverage, contact number and operating hours.")]),
-        },
-    },
-    "acp": {
-        "name": "ACP · Shared administration",
-        "intro": "A proposed workspace for authorised Afrotrack and OTML staff.",
-        "pages": {
-            "index": ("Overview", "Preview a single sign-in and business switcher.", [
-                ("Business switcher", "Choose Afrotrack or On the Move Laundry according to staff permissions."),
-                ("Afrotrack workspace", "Leads, quotes, installations and follow-ups."),
-                ("OTML workspace", "Bookings, job tracking, production, dispatch and payments.")]),
-            "sign-in": ("Sign in", "Preview the future staff sign-in screen.", [
-                ("Staff access", "Email, password and multi-factor authentication are planned."),
-                ("Permissions", "Access is limited to assigned businesses and roles.")]),
-            "afro-workspace": ("Afrotrack workspace", "Preview the sales pipeline.", [
-                ("Lead pipeline", "New lead → Contacted → Quoted → Install booked → Active client."),
-                ("Quote details", "Fleet size, features, region, owner and next follow-up."),
-                ("Installations", "Available slots, assigned team and appointment status.")]),
-            "otml-workspace": ("OTML workspace", "Preview the laundry operations overview.", [
-                ("Job board", "Each request receives a unique job ID and an accountable owner."),
-                ("Production", "Track intake, cleaning, quality checks and ready-for-delivery status."),
-                ("Dispatch", "Plan collections and deliveries and record handover.")]),
-            "jobs": ("Job details", "Preview the proposed job record.", [
-                ("Intake", "Customer, service, item count, collection and delivery windows."),
-                ("Stage history", "Record stage, timestamp, owner and quality exceptions."),
-                ("Payment and incidents", "Track payment status and escalate issues for resolution.")]),
-            "reports": ("Reports", "Preview management reporting.", [
-                ("Afrotrack", "Lead conversion, pending quotes and scheduled installations."),
-                ("OTML", "Collections, turnaround, delivery success, quality checks and incidents."),
-                ("Access and audit", "Show only authorised business data and record significant changes.")]),
         },
     },
 }
@@ -297,8 +261,9 @@ def build():
     afro_site()
     otml_home()
     acp_ui()
-    links = "".join(f'<li><a href="{key}/index.html">{escape(site["name"])}</a></li>'
-                    for key, site in list(SITES.items()) + [("afro", {"name": "Afrotrack"})])
+    links = "".join(f'<li><a href="{key}/index.html">{escape(name)}</a></li>'
+                    for key, name in [(key, site["name"]) for key, site in SITES.items()]
+                    + [("acp", "ACP · Shared administration"), ("afro", "Afrotrack")])
     (OUT / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Lockery review</title><h1>Lockery client review</h1><ul>{links}</ul></html>', encoding="utf-8")
 
 

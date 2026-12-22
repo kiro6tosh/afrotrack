@@ -31,6 +31,40 @@ def otml_home():
     html = html.replace('<a href="faq.html">FAQ</a>', '<a href="journey.html">How it works</a>')
     (OUT / "otml" / "index.html").write_text(html, encoding="utf-8")
 
+ACP_UI = ROOT / "acp-ui"
+
+
+def sync_sources():
+    """Copy files edited outside this folder, when present, so CI has them too."""
+    for source, target in [
+        (ROOT.parent / "design-system" / "index.html", ROOT / "design-system" / "index.html"),
+        (ROOT.parent / "landing-preview" / "index.html", ACP_UI / "dashboard.html"),
+    ]:
+        if source.is_file():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+
+
+def acp_ui():
+    """Replace the ACP wireframes with the designed sign-in screens and dashboard."""
+    folder = OUT / "acp"
+    login = (ACP_UI / "login.html").read_text(encoding="utf-8")
+    for name in ("index.html", "sign-in.html"):
+        (folder / name).write_text(login, encoding="utf-8")
+    shutil.copyfile(OTML_HOME / "otml pics" / "OnTheMove-Laundry-Logo 200.png", folder / "logo.png")
+    html = (ACP_UI / "dashboard.html").read_text(encoding="utf-8")
+    for old, new in [
+        ("../otml-static/otml%20pics/OnTheMove-Laundry-Logo%20200.png", "logo.png"),
+        ("../afrotrack-static/index.html", "../afro/index.html"),
+        ("../otml-static/index.html", "../otml/index.html"),
+        ('<span class="who">Signed in as staff member</span>', '<a class="who" href="sign-in.html#signedout">Sign out</a>'),
+        # On the acp hostname the other sites are not under the same root.
+        ("</body>", '<script>if(location.hostname.startsWith("acp."))document.querySelectorAll(".site").forEach(a=>a.href=a.getAttribute("href").includes("afro")?"https://afro.afrotrack.co.za/":"https://otml.afrotrack.co.za/")</script></body>'),
+    ]:
+        html = html.replace(old, new)
+    (folder / "dashboard.html").write_text(html, encoding="utf-8")
+
+
 # Each page has a title, purpose and proposed content sections.
 SITES = {
     "afro": {
@@ -145,6 +179,7 @@ def page(site, slug, title, purpose, sections):
 <footer>Review preview · No live submissions or authentication</footer></body></html>'''
 
 def build():
+    sync_sources()
     css = """body{font:16px/1.55 system-ui,sans-serif;color:#202523;background:#fff;margin:0}header,main,footer{max-width:960px;margin:auto;padding:20px}header{border-bottom:1px solid #bbb}footer{border-top:1px solid #bbb;color:#555}.label{font-size:13px;color:#555}.brand{font-size:24px;font-weight:700}nav ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0}a{color:#145c46}a[aria-current]{font-weight:700;text-decoration-thickness:3px}section{border:1px solid #ccc;padding:12px 18px;margin:14px 0}h1,h2{line-height:1.2}h2{font-size:20px}a:focus-visible{outline:3px solid #2463bd;outline-offset:3px}"""
     for key, site in SITES.items():
         folder = OUT / key
@@ -160,6 +195,7 @@ def build():
         guide.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "design-system" / "index.html", guide / "index.html")
     otml_home()
+    acp_ui()
     links = "".join(f'<li><a href="{key}/index.html">{escape(site["name"])}</a></li>' for key, site in SITES.items())
     (OUT / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Lockery review</title><h1>Lockery client review</h1><ul>{links}</ul></html>', encoding="utf-8")
 

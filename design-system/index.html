@@ -16,9 +16,9 @@
       --afro: #e45b27;
       --afro-dark: #102b3a;
       --afro-soft: #fff0e8;
-      --otml: #e76b3c;
-      --otml-dark: #243846;
-      --otml-soft: #fff1e9;
+      --otml: #27b4e0;
+      --otml-dark: #083a5c;
+      --otml-soft: #eef9fd;
       --green: #176a4b;
       --cyan: #118da6;
       --gold: #efb51d;
@@ -65,7 +65,7 @@
     .wordmark { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; }
     .wordmark small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
     .otml-mark { color: var(--otml-dark); }
-    .otml-mark em { color: var(--cyan); font-style: normal; }
+    .otml-mark em { color: #0b77ae; font-style: normal; }
     .asset-note { color: var(--muted); font-size: 13px; }
     .asset-note strong { color: var(--ink); }
     .favicon-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
@@ -89,7 +89,7 @@
     .button-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: 6px; padding: 10px 17px; font: 700 14px var(--font); text-decoration: none; }
     .button.afro { background: var(--afro); color: white; }
-    .button.otml { background: var(--cyan); color: white; }
+    .button.otml { background: #0b77ae; color: white; border-radius: 99px; }
     .button.secondary { border-color: #87969a; background: white; color: var(--ink); }
     .button.text { min-height: auto; color: #075d70; text-decoration: underline; }
     .ui-field { display: block; width: 100%; max-width: 480px; min-height: 46px; margin: 7px 0 14px; border: 1px solid #aab7b8; border-radius: 6px; background: white; padding: 11px 13px; color: var(--ink); font: 15px var(--font); }
@@ -177,11 +177,14 @@
           </div>
         </article>
         <article class="card">
-          <h3>OTML · current CSS</h3>
+          <h3>OTML · clean-water blues</h3>
           <div class="swatch-grid">
-            <div class="swatch"><div class="swatch-color" style="background:#e76b3c"></div><div class="swatch-meta"><strong>Orange</strong><code>#E76B3C</code></div></div>
-            <div class="swatch"><div class="swatch-color" style="background:#243846"></div><div class="swatch-meta"><strong>Navy</strong><code>#243846</code></div></div>
-            <div class="swatch"><div class="swatch-color" style="background:#f6f5f2"></div><div class="swatch-meta"><strong>Soft</strong><code>#F6F5F2</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#083a5c"></div><div class="swatch-meta"><strong>Deep water</strong><code>#083A5C · text, footer</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#0b77ae"></div><div class="swatch-meta"><strong>Action blue</strong><code>#0B77AE · buttons</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#27b4e0"></div><div class="swatch-meta"><strong>Splash</strong><code>#27B4E0 · accents</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#cdeefa"></div><div class="swatch-meta"><strong>Mist</strong><code>#CDEEFA · fills</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#eef9fd"></div><div class="swatch-meta"><strong>Foam</strong><code>#EEF9FD · sections</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#ffd25a"></div><div class="swatch-meta"><strong>Sunshine</strong><code>#FFD25A · totals on deep blue</code></div></div>
           </div>
         </article>
       </div>
@@ -213,6 +216,24 @@
       <div class="grid" style="margin-top:18px">
         <article class="card"><h3>Spacing and shape</h3><p>Use a 4 px base rhythm. Common gaps: 8, 12, 16, 24, 32, 48 and 64 px. Use 8–10 px corners on cards and controls. Keep borders quiet and shadows soft.</p></article>
         <article class="card"><h3>Page layout</h3><p>Content width 1120–1200 px. Desktop grids use 2–3 columns. At 760 px and below, stack content and keep navigation touch-friendly. Use visible focus and a minimum 44 px action target.</p></article>
+      </div>
+    </section>
+
+    <section id="otml-home">
+      <div class="section-head"><div><p class="eyebrow">OTML homepage</p><h2>Water, bubbles and the van splash.</h2></div><p>Applies to the On the Move homepage, otml-static/home-new.html. Proposed for approval.</p></div>
+      <div class="principles">
+        <article><h3>Type and shape</h3><p>Baloo 2 for headings, Manrope for text. Pill buttons, 28 px card corners and round washing-machine forms.</p></article>
+        <article><h3>Motion</h3><p>Rising bubbles, drifting waves, a drum that spins on request, a van that follows the scroll and cards that fill on hover. All stop when the visitor asks for reduced motion.</p></article>
+        <article><h3>Imagery and logo</h3><p>Real team and van photos from otml-static/otml pics. Use the teal logo file OnTheMove-Laundry-Logo 200.png.</p></article>
+      </div>
+    </section>
+
+    <section id="acp-signin">
+      <div class="section-head"><div><p class="eyebrow">ACP sign-in</p><h2>Neutral ground for both businesses.</h2></div><p>Applies to the staff sign-in screens. Neither brand's colour or logo appears before sign-in. Proposed for approval.</p></div>
+      <div class="principles">
+        <article><h3>Colour</h3><p>Night #14161D, ivory #F6F3EC, ink #1D2029 and brass #C3A66F. Darker brass #765C27 for links and focus.</p></article>
+        <article><h3>Type and shape</h3><p>Cormorant Garamond for the screen title, Manrope for everything else. One arched card and pill buttons.</p></article>
+        <article><h3>Motion</h3><p>Slow woven lines, a card that rises between screens, a shake on errors and a drawn tick on success. All stop when reduced motion is requested.</p></article>
       </div>
     </section>
 

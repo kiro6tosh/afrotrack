@@ -5,112 +5,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Afrotrack dashboard | ACP</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#192a30;--muted:#5b6b70;--bg:#f4f6f5;--line:#dde3e1;--green:#0d763c;--green-deep:#075a2d;--yellow:#fdb514;--red:#ed1c24;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",Arial,sans-serif}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.bar{background:#0f2a22;color:#fff}
-.bar>div,main{width:min(1120px,100% - 32px);margin:auto}
-.bar>div{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;min-height:66px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800}
-.brand img{height:30px;width:auto;display:block}
-.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.who{margin-left:auto;font-size:13px;color:#c3d5cc}
-.who:hover{color:#fff}
-main{padding:30px 0 46px}
-h1{font-size:30px;line-height:1.2;margin:0}
-.sub{color:var(--muted);margin:4px 0 22px}
-.strip{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--yellow) 33.3% 66.6%,var(--red) 66.6% 100%);margin-bottom:22px}
-.lane{background:var(--white);border:1px solid var(--line);border-left:8px solid var(--green);border-radius:4px 14px 14px 4px;padding:22px 24px}
-.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-h2{margin:0;font-size:16px}
-.word{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.word span{color:var(--green)}
-.acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.site{color:var(--green);font-weight:700;text-decoration:none}
-.site:hover{text-decoration:underline}
-.primary{background:var(--green);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700}
-.primary:hover{background:var(--green-deep)}
-.route{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
-.route li{position:relative}
-.route li:not(:last-child)::after{content:"";position:absolute;top:13px;left:26px;right:0;height:4px;background:var(--green);opacity:.35}
-.route button{border:0;background:none;padding:0;text-align:left;width:100%}
-.dot{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--green);background:#fff;position:relative;z-index:1}
-.route button[aria-pressed=true] .dot{background:var(--ink)}
-.num{display:block;font-size:34px;font-weight:800;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
-.stage{display:block;color:var(--muted);font-size:13px}
-.route button[aria-pressed=true] .stage{color:var(--ink);font-weight:800;text-decoration:underline}
-.work{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:26px}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:600;border-top:0}
-.tag{display:inline-block;border-left:4px solid var(--green);padding-left:8px;font-weight:600}
-.clear{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
-footer{color:var(--muted);font-size:13px;margin-top:18px}
-[hidden]{display:none!important}
-@media(max-width:700px){
-.who{margin-left:0;width:100%}
-.route{grid-template-columns:1fr;gap:12px;margin-top:16px}
-.route button{display:grid;grid-template-columns:30px 48px 1fr;gap:12px;align-items:center}
-.route li:not(:last-child)::after{top:30px;bottom:-12px;left:13px;right:auto;width:4px;height:auto}
-.num{margin:0;font-size:22px}
-thead{display:none}
-tr{display:block;border-top:1px solid var(--line);padding:8px 0}
-td{display:block;border:0;padding:2px 0}
-}
-</style>
+<link href="acp.css" rel="stylesheet">
 </head>
-<body>
-<header class="bar"><div>
-  <span class="brand"><img src="afrotrack-logo-white.png" alt="Afrotrack"><span>ACP</span></span>
-  <a class="who" href="sign-in.html#signedout">Sign out</a>
-</div></header>
-<main>
-  <div class="strip"></div>
-  <h1>Afrotrack</h1>
-  <p class="sub">Fleet tracking, fuel and security. Select a stage to see what is waiting there. Sample figures for design review.</p>
-
-  <section class="lane">
-    <div class="head">
-      <h2 class="word" aria-label="Afrotrack">AFRO<span>TRACK</span></h2>
-      <div class="acts"><a class="site" href="https://afro.afrotrack.co.za/">View website</a><button class="primary">New quote</button></div>
-    </div>
-    <ol class="route"></ol>
-  </section>
-
-  <section class="work">
-    <div class="head"><h2 id="title" aria-live="polite"></h2><button class="clear" hidden>Show all</button></div>
-    <table><thead><tr><th>Customer</th><th>Detail</th><th>Stage</th></tr></thead><tbody></tbody></table>
-  </section>
-  <footer>Design preview. No sign-in, live data or saved changes yet.</footer>
-</main>
+<body class="afro">
+<script src="settings.js"></script>
+<script src="crm.js"></script>
+<script src="acp.js"></script>
 <script>
-const data={
-  name:"Afrotrack",
-  stages:["New lead","Contacted","Quoted","Install booked","Active client"],
-  counts:[6,4,3,2,18],
-  rows:[["Sample Couriers","12 vehicles, tracking and fuel",0],["Example Rentals","Call back about pricing",1],["Demo Construction","Quote for 8 vehicles",2],["Test Logistics","Installation, Wednesday 09:00",3],["Placeholder Cabs","Monthly fleet report due",4]]
-};
-let stop=null;
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-$(".route").innerHTML=data.stages.map((s,i)=>`<li><button data-i="${i}" aria-pressed="false"><span class="dot"></span><span class="num">${data.counts[i]}</span><span class="stage">${s}</span></button></li>`).join("");
-function draw(){
-  $$(".route button").forEach(b=>b.setAttribute("aria-pressed",stop===+b.dataset.i));
-  const rows=stop===null?data.rows:data.rows.filter(r=>r[2]===stop);
-  $("tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag">${data.stages[r[2]]}</span></td></tr>`).join("");
-  $("#title").textContent=stop===null?"Next actions":`${data.stages[stop]}`;
-  $(".clear").hidden=stop===null;
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.i!==undefined)stop=stop===+b.dataset.i?null:+b.dataset.i;
-  else if(b.classList.contains("clear"))stop=null;
-  draw();
+const AREAS = ["Gauteng", "Western Cape", "KwaZulu-Natal", "Eastern Cape", "Free State", "Limpopo", "Mpumalanga", "North West", "Northern Cape"];
+// Prices from design/pages.py and design/catalogue.py. Confirm before launch.
+const TRACKERS = { a125: ["Afro 125", 1850], a230: ["Afro 230", 1250], a920: ["Afro 920", 1425], a965: ["Afro 965", 1095], sat: ["AfroSAT Duo", 3450] };
+const PLANS = { essential: ["Essential", 129], pro: ["Professional", 219] };
+const rand = (n) => "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const monthly = (r) => PLANS[r.plan][1] * r.qty;
+const hardware = (r) => TRACKERS[r.tracker][1] * r.qty;
+const lead = (n, name, area, tracker, qty, plan, stage, time) => ({ id: "AFT-" + n, name, area, tracker, qty, plan, stage, time });
+const fleet = (r) => `${r.qty} ${r.qty === 1 ? "vehicle" : "vehicles"} · ${TRACKERS[r.tracker][0]}`;
+const at = (list, n) => list.filter((r) => r.stage === n);
+const sum = (list) => rand(list.reduce((t, r) => t + monthly(r), 0));
+const advance = (r) => { r.time = ["Contacted today", "Quote sent", "Date to set", "Active"][r.stage]; r.stage += 1; };
+const options = (list) => list.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+
+ACP({
+  key: "acp-afrotrack-v1", prefix: "AFT-", name: "Afrotrack", sub: "Fleet · ACP", place: "South Africa",
+  mark: "M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z M12 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  add: "New lead", other: { name: "On the Move", href: "dashboard-otml.html" },
+  operations: [
+    ["jobs", "All leads", "M3 5h18l-7 8v6l-4-2v-4z"],
+    ["run", "Installations", "M14 6a4 4 0 0 0-5 5l-6 6 4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3 3-3z"]
+  ],
+  business: [
+    ["customers", "Clients", "M4 21V5l8-2v18 M12 9h8v12 M2 21h20 M7 8h2 M7 12h2 M7 16h2 M15 13h2 M15 17h2"],
+    ["owing", "Quotes", "M6 3h9l4 4v14H6z M15 3v5h4 M9 12h7 M9 16h7"],
+    ["prices", "Plans and trackers", "M3 12V4h8l10 10-8 8z M7.5 8.5h.01"]
+  ],
+  pipelineTitle: "Where every lead is. Select a stage to filter.",
+  stages: ["New lead", "Contacted", "Quoted", "Install booked", "Active client"],
+  actions: ["Mark contacted", "Mark quoted", "Book install", "Mark installed"],
+  listName: "Leads", columns: ["Ref", "Company", "Fleet", "Monthly", "Stage", "Next step"],
+  runTitle: "Installations booked", owingTitle: "Quotes awaiting a reply", settleLabel: "Accepted",
+  records: [
+    lead(2051, "Sample Couriers", "Gauteng", "a125", 12, "pro", 0, "Call today"),
+    lead(2052, "Demo Farms", "Limpopo", "sat", 3, "pro", 0, "Call today"),
+    lead(2048, "Example Rentals", "Western Cape", "a920", 20, "essential", 1, "Call back"),
+    lead(2045, "Demo Construction", "KwaZulu-Natal", "a965", 8, "pro", 2, "Quote sent"),
+    lead(2046, "Sample Security", "Gauteng", "a230", 6, "essential", 2, "Quote sent"),
+    lead(2040, "Test Logistics", "Gauteng", "a125", 15, "pro", 3, "Wed 09:00"),
+    lead(2041, "Example Riders", "Western Cape", "a965", 10, "essential", 3, "Mon 10:00"),
+    lead(2031, "Placeholder Cabs", "Gauteng", "a230", 25, "essential", 4, "Report due"),
+    lead(2024, "Sample Haulage", "Free State", "a125", 18, "pro", 4, "Active")
+  ],
+  describe: (r) => ({ detail: `${fleet(r)} · ${PLANS[r.plan][0]}`, amount: rand(monthly(r)), note: `Trackers ${rand(hardware(r))}` }),
+  advance,
+  settle: (r) => { advance(r); return `${r.id} accepted: set an install date`; },
+  owing: (list) => at(list, 2),
+  run: (list) => at(list, 3).map((r) => [r.time, r.name, `${r.area} · ${fleet(r)}`]),
+  badges: (list) => ({ jobs: list.filter((r) => r.stage < 4).length, run: at(list, 3).length, owing: at(list, 2).length }),
+  stats: (list) => [
+    ["New leads", at(list, 0).length, "Waiting for a first call"],
+    ["Open quotes", at(list, 2).length, `${sum(at(list, 2))} a month if accepted`],
+    ["Installs booked", at(list, 3).length, `${at(list, 3).reduce((t, r) => t + r.qty, 0)} vehicles to fit`],
+    ["Monthly subscriptions", sum(at(list, 4)), `${at(list, 4).length} active clients, excl. VAT`]
+  ],
+  customers: (list) => at(list, 4).map((r) => [r.name, `${r.area} · ${fleet(r)}`, `${rand(monthly(r))} /mo`]),
+  priceNote: "Plan and tracker prices from the website draft. Plans are per vehicle per month, excluding VAT. Confirm before launch.",
+  prices: Object.values(PLANS).map(([l, p]) => [`${l} plan`, `${rand(p)} per vehicle / month`])
+    .concat([["Enterprise plan", "Contact us"]], Object.values(TRACKERS).map(([l, p]) => [`${l} tracker`, `${rand(p)} excl. installation`])),
+  fields: `<label>Company name<input name="name" autocomplete="off"></label>
+    <label>Region<select name="area">${options(AREAS.map((a) => [a, a]))}</select></label>
+    <label>Tracker<select name="tracker">${options(Object.entries(TRACKERS).map(([k, v]) => [k, v[0]]))}</select></label>
+    <label>Vehicles<input name="qty" type="number" min="1" value="5"></label>
+    <label>Plan<select name="plan">${options(Object.entries(PLANS).map(([k, v]) => [k, v[0]]))}</select></label>`,
+  estimate: (v) => {
+    const r = { plan: v.plan, tracker: v.tracker, qty: Math.max(1, Math.round(+v.qty || 1)) };
+    return [`${rand(monthly(r))} a month`, `Trackers ${rand(hardware(r))}, installation quoted separately`];
+  },
+  create: (id, v) => ({ id, name: v.name.trim(), area: v.area, tracker: v.tracker, plan: v.plan, qty: Math.max(1, Math.round(+v.qty || 1)), stage: 0, time: "Call today" })
 });
-draw();
 </script>
 </body>
 </html>

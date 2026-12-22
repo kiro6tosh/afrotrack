@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .env
+*.db
+
+# Local backup copies
+acp-ui/*.old.html

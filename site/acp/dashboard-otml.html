@@ -5,111 +5,96 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>On the Move dashboard | ACP</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#192a30;--muted:#5b6b70;--bg:#f2f8fb;--line:#d5e4ea;--blue:#0b77ae;--blue-deep:#075a83;--splash:#27b4e0;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",Arial,sans-serif}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.bar{background:#083a5c;color:#fff}
-.bar>div,main{width:min(1120px,100% - 32px);margin:auto}
-.bar>div{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;min-height:66px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800}
-.brand img{height:32px;width:auto;display:block}
-.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.who{margin-left:auto;font-size:13px;color:#c2dbe8}
-.who:hover{color:#fff}
-main{padding:30px 0 46px}
-h1{font-size:30px;line-height:1.2;margin:0}
-.sub{color:var(--muted);margin:4px 0 22px}
-.strip{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--splash) 50% 100%);margin-bottom:22px}
-.lane{background:var(--white);border:1px solid var(--line);border-left:8px solid var(--splash);border-radius:4px 14px 14px 4px;padding:22px 24px}
-.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-h2{margin:0;font-size:16px}
-.lane img{height:46px;width:auto;display:block}
-.acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.site{color:var(--blue);font-weight:700;text-decoration:none}
-.site:hover{text-decoration:underline}
-.primary{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700}
-.primary:hover{background:var(--blue-deep)}
-.route{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
-.route li{position:relative}
-.route li:not(:last-child)::after{content:"";position:absolute;top:13px;left:26px;right:0;height:4px;background:var(--splash);opacity:.4}
-.route button{border:0;background:none;padding:0;text-align:left;width:100%}
-.dot{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--splash);background:#fff;position:relative;z-index:1}
-.route button[aria-pressed=true] .dot{background:var(--ink)}
-.num{display:block;font-size:34px;font-weight:800;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
-.stage{display:block;color:var(--muted);font-size:13px}
-.route button[aria-pressed=true] .stage{color:var(--ink);font-weight:800;text-decoration:underline}
-.work{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:26px}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:600;border-top:0}
-.tag{display:inline-block;border-left:4px solid var(--splash);padding-left:8px;font-weight:600}
-.clear{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
-footer{color:var(--muted);font-size:13px;margin-top:18px}
-[hidden]{display:none!important}
-@media(max-width:700px){
-.who{margin-left:0;width:100%}
-.route{grid-template-columns:1fr;gap:12px;margin-top:16px}
-.route button{display:grid;grid-template-columns:30px 48px 1fr;gap:12px;align-items:center}
-.route li:not(:last-child)::after{top:30px;bottom:-12px;left:13px;right:auto;width:4px;height:auto}
-.num{margin:0;font-size:22px}
-thead{display:none}
-tr{display:block;border-top:1px solid var(--line);padding:8px 0}
-td{display:block;border:0;padding:2px 0}
-}
-</style>
+<link href="acp.css" rel="stylesheet">
 </head>
-<body>
-<header class="bar"><div>
-  <span class="brand"><img src="logo.png" alt="On the Move Laundry"><span>ACP</span></span>
-  <a class="who" href="sign-in.html#signedout">Sign out</a>
-</div></header>
-<main>
-  <div class="strip"></div>
-  <h1>On the Move Laundry</h1>
-  <p class="sub">Free pick-up and delivery in Johannesburg. Select a stage to see what is waiting there. Sample figures for design review.</p>
-
-  <section class="lane">
-    <div class="head">
-      <h2><img src="logo.png" alt="On the Move Laundry"></h2>
-      <div class="acts"><a class="site" href="https://otml.afrotrack.co.za/">View website</a><button class="primary">New booking</button></div>
-    </div>
-    <ol class="route"></ol>
-  </section>
-
-  <section class="work">
-    <div class="head"><h2 id="title" aria-live="polite"></h2><button class="clear" hidden>Show all</button></div>
-    <table><thead><tr><th>Customer</th><th>Detail</th><th>Stage</th></tr></thead><tbody></tbody></table>
-  </section>
-  <footer>Design preview. No sign-in, live data or saved changes yet.</footer>
-</main>
+<body class="otml">
+<script src="settings.js"></script>
+<script src="crm.js"></script>
+<script src="acp.js"></script>
 <script>
-const data={
-  name:"On the Move",
-  stages:["Booked","Collected","Cleaning","Out for delivery","Delivered"],
-  counts:[5,3,7,2,11],
-  rows:[["Customer A","Pickup in Sandton, 14:00",0],["Customer B","Wash and fold, 9 kg",1],["Customer C","Dry cleaning, 4 items",2],["Customer D","Delivery in Randburg, 16:00",3],["Customer E","Curtains, payment pending",4]]
+const AREAS = ["Sandton", "Bryanston", "Hyde Park", "Rivonia", "Morningside", "Rosebank", "Parktown", "Northcliff", "Randburg", "Sunninghill", "Lonehill", "Fourways", "Midrand"];
+const SERVICES = {
+  wash: ["Wash, tumble dry and fold", 55, "kg"], iron: ["Wash, fold and iron", 60, "kg"],
+  ironOnly: ["Iron only or dry only", 55, "kg"], curtain: ["Normal curtains", 100, "kg"],
+  blockout: ["Block-out curtains", 130, "kg"], duvet: ["Duvet, king", 350, "items"],
+  suit: ["Two piece suit", 300, "items"], shirt: ["Shirt, dry clean", 250, "items"],
+  shoe: ["Sneaker or shoe cleaning", 200, "items"]
 };
-let stop=null;
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-$(".route").innerHTML=data.stages.map((s,i)=>`<li><button data-i="${i}" aria-pressed="false"><span class="dot"></span><span class="num">${data.counts[i]}</span><span class="stage">${s}</span></button></li>`).join("");
-function draw(){
-  $$(".route button").forEach(b=>b.setAttribute("aria-pressed",stop===+b.dataset.i));
-  const rows=stop===null?data.rows:data.rows.filter(r=>r[2]===stop);
-  $("tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag">${data.stages[r[2]]}</span></td></tr>`).join("");
-  $("#title").textContent=stop===null?"Next actions":`${data.stages[stop]}`;
-  $(".clear").hidden=stop===null;
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.i!==undefined)stop=stop===+b.dataset.i?null:+b.dataset.i;
-  else if(b.classList.contains("clear"))stop=null;
-  draw();
+const rand = (n) => "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+// R450 minimum applied to every job: confirm with the business.
+const price = (r) => Math.max(450, SERVICES[r.service][1] * r.qty) + (r.sameDay ? 1000 : 0);
+const job = (n, name, area, service, qty, stage, time, paid) => ({ id: "OTM-" + n, name, area, service, qty, stage, time, paid });
+const total = (list) => rand(list.reduce((t, r) => t + price(r), 0));
+const at = (list, n) => list.filter((r) => r.stage === n);
+const unpaid = (list) => list.filter((r) => !r.paid);
+const run = (list) => list.filter((r) => (r.stage === 0 || r.stage === 3) && /^\d/.test(r.time))
+  .sort((a, b) => a.time.localeCompare(b.time))
+  .map((r) => [r.time, `${r.stage === 0 ? "Pick up" : "Deliver"} · ${r.area}`, `${r.name} · ${r.id}`]);
+const options = (list) => list.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+
+ACP({
+  key: "acp-otml-v1", prefix: "OTM-", name: "On the Move", sub: "Laundry · ACP", place: "Johannesburg",
+  mark: "M5 3h14v18H5z M8 6.5h.01 M11 6.5h.01 M12 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z",
+  add: "New booking", other: { name: "Afrotrack", href: "dashboard-afrotrack.html" },
+  operations: [
+    ["jobs", "All jobs", "M9 4h6v3H9z M9 5H6v16h12V5h-3 M9 12h6 M9 16h6"],
+    ["run", "Driver run", "M3 6h11v10H3z M14 9h4l3 4v3h-7 M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M17 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"]
+  ],
+  business: [
+    ["customers", "Customers", "M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M2 20c0-4 3-6 7-6s7 2 7 6 M16 4a4 4 0 0 1 0 8 M18 14c3 0 4 3 4 6"],
+    ["owing", "Payments", "M3 6h18v12H3z M3 10h18 M7 15h4"],
+    ["prices", "Price list", "M3 12V4h8l10 10-8 8z M7.5 8.5h.01"]
+  ],
+  pipelineTitle: "Where every job is. Select a stage to filter.",
+  stages: ["Booked", "Collected", "Cleaning", "Out for delivery", "Delivered"],
+  actions: ["Mark collected", "Start cleaning", "Send out", "Mark delivered"],
+  listName: "Jobs", columns: ["Job", "Customer", "Service", "Amount", "Stage", "Next step"],
+  runTitle: "Driver run today", owingTitle: "Payment outstanding", settleLabel: "Mark paid",
+  records: [
+    job(1041, "Customer A", "Sandton", "wash", 12, 0, "14:00", false),
+    job(1042, "Customer B", "Rosebank", "suit", 2, 0, "15:30", true),
+    job(1043, "Customer C", "Fourways", "duvet", 2, 0, "17:00", false),
+    job(1038, "Customer D", "Bryanston", "iron", 10, 1, "09:00", true),
+    job(1039, "Customer E", "Rivonia", "shirt", 4, 1, "10:30", true),
+    job(1033, "Customer F", "Hyde Park", "curtain", 11, 2, "Due tomorrow", false),
+    job(1035, "Customer G", "Midrand", "wash", 14, 2, "Due tomorrow", true),
+    job(1036, "Customer H", "Parktown", "shoe", 3, 2, "Due tomorrow", true),
+    job(1030, "Customer J", "Randburg", "iron", 9, 3, "16:00", false),
+    job(1031, "Customer K", "Lonehill", "blockout", 8, 3, "17:30", true),
+    job(1027, "Customer L", "Morningside", "duvet", 3, 4, "08:30", true),
+    job(1028, "Customer M", "Northcliff", "wash", 6, 4, "11:00", true)
+  ],
+  describe: (r) => ({ detail: `${SERVICES[r.service][0]} · ${r.qty} ${SERVICES[r.service][2]}`, amount: rand(price(r)), note: r.paid ? "Paid" : "Unpaid", due: !r.paid }),
+  advance: (r) => { r.stage += 1; },
+  settle: (r) => { r.paid = true; return `${r.id} marked paid`; },
+  owing: unpaid,
+  run,
+  badges: (list) => ({ jobs: list.filter((r) => r.stage < 4).length, run: run(list).length, owing: unpaid(list).length }),
+  stats: (list) => [
+    ["Pick-ups waiting", at(list, 0).length, "Booked, not yet collected"],
+    ["Deliveries out", at(list, 3).length, "With the driver now"],
+    ["Value of listed jobs", total(list), `${list.length} jobs at list price`],
+    ["Unpaid", total(unpaid(list)), `${unpaid(list).length} jobs to follow up`]
+  ],
+  customers: (list) => [...new Set(list.map((r) => r.name))].map((name) => {
+    const own = list.filter((r) => r.name === name);
+    return [name, `${own[0].area} · ${own.length} ${own.length === 1 ? "job" : "jobs"}`, total(own)];
+  }),
+  priceNote: "A selection from the website price list. Confirm rates before launch.",
+  prices: Object.values(SERVICES).map(([l, p, u]) => [l, rand(p) + (u === "kg" ? " per kg" : " each")])
+    .concat([["Minimum laundry fee", "R450"], ["Same-day service", "R1,000 extra"]]),
+  fields: `<label>Customer name<input name="name" autocomplete="off"></label>
+    <label>Area<select name="area">${options(AREAS.map((a) => [a, a]))}</select></label>
+    <label>Service<select name="service">${options(Object.entries(SERVICES).map(([k, v]) => [k, `${v[0]} (${v[2]})`]))}</select></label>
+    <label>Quantity<input name="qty" type="number" min="1" value="9"></label>
+    <label>Pick-up time<input name="time" type="time" value="14:00"></label>`,
+  extra: `<label class="check"><input type="checkbox" name="sameDay">Same-day service (adds R1,000; book by 11:00)</label>`,
+  estimate: (v) => {
+    const qty = Math.max(1, +v.qty || 1);
+    return [rand(price({ service: v.service, qty, sameDay: !!v.sameDay })), SERVICES[v.service][1] * qty < 450 ? "Includes the R450 minimum" : "Estimate at list price"];
+  },
+  create: (id, v) => ({ id, name: v.name.trim(), area: v.area, service: v.service, qty: Math.max(1, +v.qty || 1), stage: 0, time: v.time || "To confirm", paid: false, sameDay: !!v.sameDay })
 });
-draw();
 </script>
 </body>
 </html>

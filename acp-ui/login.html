@@ -183,7 +183,7 @@ const companies={
   afro:{name:"Afrotrack",dash:"dashboard-afrotrack.html",email:"name@afrotrack.co.za"},
   otml:{name:"On the Move Laundry",dash:"dashboard-otml.html",email:"name@otml.co.za"}
 };
-let company="afro";
+let company=new URLSearchParams(location.search).get("company")||"afro";
 const pick=$$(".pick");
 function setCompany(k,quiet){
   company=companies[k]?k:"afro";

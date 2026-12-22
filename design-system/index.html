@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Design system · Afrotrack &amp; OTML</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192a30;
+      --muted: #58686d;
+      --paper: #f7f8f6;
+      --surface: #fff;
+      --line: #dbe1df;
+      --afro: #e45b27;
+      --afro-dark: #102b3a;
+      --afro-soft: #fff0e8;
+      --otml: #e76b3c;
+      --otml-dark: #243846;
+      --otml-soft: #fff1e9;
+      --green: #176a4b;
+      --cyan: #118da6;
+      --gold: #efb51d;
+      --radius: 10px;
+      --shadow: 0 14px 40px rgba(25, 42, 48, .08);
+      --font: Manrope, Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 var(--font); }
+    a { color: #075d70; text-underline-offset: .18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #075d70; outline-offset: 3px; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin-inline: auto; }
+    .top { position: sticky; top: 0; z-index: 4; background: rgba(247,248,246,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+    .top-brand { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .hero { padding: 72px 0 48px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 820px; margin-bottom: 18px; font-size: clamp(40px, 6vw, 68px); line-height: 1.04; letter-spacing: -.055em; }
+    h2 { margin-bottom: 8px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -.04em; }
+    h3 { margin-bottom: 8px; font-size: 18px; line-height: 1.3; }
+    .lede { max-width: 760px; color: var(--muted); font-size: 18px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d4b65a; border-radius: 999px; background: #fff7d8; padding: 6px 11px; color: #573f00; font-size: 12px; font-weight: 800; }
+    .status:before { width: 8px; height: 8px; border-radius: 50%; background: #c48b00; content: ""; }
+    main { padding-bottom: 80px; }
+    section { padding: 46px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 24px; }
+    .section-head p { max-width: 620px; margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 22px; box-shadow: var(--shadow); }
+    .card p:last-child { margin-bottom: 0; }
+    .brand-card { overflow: hidden; }
+    .brand-card.afro { border-top: 4px solid var(--afro); }
+    .brand-card.otml { border-top: 4px solid var(--otml); }
+    .brand-card h3 { display: flex; align-items: center; justify-content: space-between; }
+    .brand-chip { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .logo-stage { display: grid; min-height: 156px; place-items: center; margin: 18px 0; border: 1px dashed #bac5c4; border-radius: 8px; background: #fff; padding: 24px; }
+    .logo-stage.dark { background: var(--afro-dark); }
+    .logo-stage img { display: block; width: min(100%, 300px); height: auto; max-height: 100px; object-fit: contain; }
+    .wordmark { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; }
+    .wordmark small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+    .otml-mark { color: var(--otml-dark); }
+    .otml-mark em { color: var(--cyan); font-style: normal; }
+    .asset-note { color: var(--muted); font-size: 13px; }
+    .asset-note strong { color: var(--ink); }
+    .favicon-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .fav { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .fav img { width: 32px; height: 32px; object-fit: contain; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .swatch { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: white; }
+    .swatch-color { min-height: 84px; }
+    .swatch-meta { padding: 10px 12px; font-size: 12px; }
+    .swatch-meta strong, .swatch-meta code { display: block; }
+    .swatch-meta code { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .palette-label { margin: 22px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .sample { border-left: 4px solid var(--gold); background: #fff9e7; padding: 16px 18px; color: #493b18; }
+    .type-display { padding: 24px; border-radius: var(--radius); background: var(--afro-dark); color: white; }
+    .type-display .sample-h { margin: 0 0 14px; font-size: clamp(38px, 5vw, 58px); font-weight: 800; line-height: 1.02; letter-spacing: -.055em; }
+    .type-display .sample-b { max-width: 660px; color: #d6e3e1; }
+    .type-scales { display: grid; grid-template-columns: 90px 1fr 110px; gap: 10px 14px; align-items: baseline; margin-top: 18px; }
+    .type-scales span { color: var(--muted); font-size: 12px; }
+    .type-scales strong { font-size: 13px; }
+    .type-scales code { color: var(--muted); font-size: 11px; }
+    .button-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: 6px; padding: 10px 17px; font: 700 14px var(--font); text-decoration: none; }
+    .button.afro { background: var(--afro); color: white; }
+    .button.otml { background: var(--cyan); color: white; }
+    .button.secondary { border-color: #87969a; background: white; color: var(--ink); }
+    .button.text { min-height: auto; color: #075d70; text-decoration: underline; }
+    .ui-field { display: block; width: 100%; max-width: 480px; min-height: 46px; margin: 7px 0 14px; border: 1px solid #aab7b8; border-radius: 6px; background: white; padding: 11px 13px; color: var(--ink); font: 15px var(--font); }
+    .ui-field::placeholder { color: #667679; }
+    .form-label { font-size: 13px; font-weight: 800; }
+    .metric { border-top: 1px solid var(--line); padding-top: 15px; }
+    .metric strong { display: block; font-size: 26px; letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: 13px; }
+    .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .principles article { border: 1px solid var(--line); border-radius: var(--radius); background: white; padding: 18px; }
+    .principles p { margin: 0; color: var(--muted); font-size: 14px; }
+    .decision { border: 1px solid #d4b65a; border-radius: var(--radius); background: #fff9e7; padding: 20px; }
+    .decision ul { margin-bottom: 0; padding-left: 20px; }
+    .decision li + li { margin-top: 7px; }
+    footer { border-top: 1px solid var(--line); background: #edf1ef; padding: 24px 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 760px) {
+      .top-inner { align-items: start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 0; }
+      nav { gap: 10px 15px; }
+      .hero { padding-top: 48px; }
+      .section-head { display: block; }
+      .grid, .grid.three, .swatch-grid, .principles { grid-template-columns: 1fr; }
+      .type-scales { grid-template-columns: 70px 1fr; }
+      .type-scales code { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="top-brand" href="#top">AFROTRACK × OTML · DESIGN SYSTEM</a>
+      <nav aria-label="Design system sections">
+        <a href="#identity">Identity</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#components">Components</a><a href="#guidelines">Guidelines</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <div class="hero">
+      <p class="eyebrow">Shared foundations · distinct brands</p>
+      <h1>One clear system for two different businesses.</h1>
+      <p class="lede">A review page for logos, colour, type and interface patterns before the public websites are redesigned. It records what exists and marks proposed choices that need approval.</p>
+      <span class="status">Working direction · owner approval pending</span>
+    </div>
+
+    <section id="identity">
+      <div class="section-head"><div><p class="eyebrow">01 · Identity assets</p><h2>Use the real marks first.</h2></div><p>The folders supplied for the refurbishment contain HTML and CSS, with no original logo or font files. Official Afrotrack logo files and both live favicons were found on the existing sites.</p></div>
+      <div class="grid">
+        <article class="card brand-card afro">
+          <h3>Afrotrack <span class="brand-chip">Fleet technology</span></h3>
+          <div class="logo-stage"><img src="https://afrotrack.co.za/wp-content/uploads/2024/09/logo.png" alt="Afrotrack official full-colour logo from the current website"></div>
+          <p class="asset-note"><strong>Primary mark:</strong> official full-colour logo, shown on white. Use the vector or original high-resolution file from the brand owner for production.</p>
+          <div class="logo-stage dark"><img src="https://afrotrack.co.za/wp-content/uploads/2024/09/w_logo.png" alt="Afrotrack white logo from the current website"></div>
+          <p class="asset-note"><strong>Reverse mark:</strong> white logo for dark backgrounds.</p>
+          <div class="favicon-row"><span class="fav"><img src="https://afrotrack.co.za/wp-content/uploads/2024/09/preloader-100x100.png" alt="Current Afrotrack favicon"></span><span class="asset-note"><strong>Current favicon:</strong> the live site serves its preloader image at favicon sizes. Confirm whether this is intentional before replacing it.</span></div>
+        </article>
+        <article class="card brand-card otml">
+          <h3>On the Move Laundry <span class="brand-chip">Care &amp; convenience</span></h3>
+          <div class="logo-stage"><div class="wordmark otml-mark">ON THE MOVE<br><em>LAUNDRY</em><small>Collection · care · delivery</small></div></div>
+          <p class="asset-note"><strong>Wordmark shown:</strong> text treatment from the supplied static reconstruction. No full logo file was included there. Get the approved master logo before production artwork.</p>
+          <div class="favicon-row"><span class="fav"><img src="https://www.otml.co.za/wp-content/uploads/2022/04/cropped-Asset-1-192x192.png" alt="Current On the Move Laundry favicon"></span><span class="asset-note"><strong>Current favicon:</strong> official 192 × 192 icon. The live site also serves 32 × 32 and 180 × 180 variants.</span></div>
+          <p class="asset-note" style="margin-top:16px">Keep the wordmark readable at small sizes. Do not treat a browser icon as a substitute for the missing master logo.</p>
+        </article>
+      </div>
+      <p class="asset-note" style="margin-top:16px">Source files: <a href="https://afrotrack.co.za/">Afrotrack</a> and <a href="https://www.otml.co.za/">On the Move Laundry</a>. The current local reconstructions use text wordmarks and do not contain these image assets.</p>
+    </section>
+
+    <section id="colour">
+      <div class="section-head"><div><p class="eyebrow">02 · Colour</p><h2>Share the neutrals. Keep brand accents separate.</h2></div><p>The values below are extracted from the supplied static CSS and are provisional. The proposal concept uses greener Afrotrack and brighter teal OTML treatments, so the colour direction needs a client decision.</p></div>
+      <p class="palette-label">Shared structure · proposed foundation</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#192a30"></div><div class="swatch-meta"><strong>Ink</strong><code>#192A30 · body text</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#58686d"></div><div class="swatch-meta"><strong>Muted</strong><code>#58686D · supporting text</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f7f8f6"></div><div class="swatch-meta"><strong>Paper</strong><code>#F7F8F6 · page background</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-meta"><strong>Surface</strong><code>#FFFFFF · cards and forms</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#dbe1df"></div><div class="swatch-meta"><strong>Line</strong><code>#DBE1DF · separators</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#efb51d"></div><div class="swatch-meta"><strong>Review gold</strong><code>#EFB51D · draft labels only</code></div></div>
+      </div>
+      <p class="palette-label">Current extracted brand colours · provisional</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Afrotrack · current CSS</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background:#e45b27"></div><div class="swatch-meta"><strong>Orange</strong><code>#E45B27</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#102b3a"></div><div class="swatch-meta"><strong>Navy</strong><code>#102B3A</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#f4f7f8"></div><div class="swatch-meta"><strong>Soft</strong><code>#F4F7F8</code></div></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>OTML · current CSS</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background:#e76b3c"></div><div class="swatch-meta"><strong>Orange</strong><code>#E76B3C</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#243846"></div><div class="swatch-meta"><strong>Navy</strong><code>#243846</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#f6f5f2"></div><div class="swatch-meta"><strong>Soft</strong><code>#F6F5F2</code></div></div>
+          </div>
+        </article>
+      </div>
+      <p class="palette-label">Proposal concept references · not yet approved tokens</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#176a4b"></div><div class="swatch-meta"><strong>Afrotrack green direction</strong><code>#176A4B · draft reference</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#118da6"></div><div class="swatch-meta"><strong>OTML teal direction</strong><code>#118DA6 · draft reference</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#efb51d"></div><div class="swatch-meta"><strong>Warm highlight</strong><code>#EFB51D · draft reference</code></div></div>
+      </div>
+      <p class="asset-note" style="margin-top:14px">Colour use: reserve bright accents for actions, highlights and selected states. Keep long text on light, calm surfaces. Check contrast before using any accent for small text.</p>
+    </section>
+
+    <section id="type">
+      <div class="section-head"><div><p class="eyebrow">03 · Typography</p><h2>One readable type system.</h2></div><p>The supplied static pages use Arial and Helvetica. Official sites reference different font families. Proposed shared web font is Manrope, with Arial and Helvetica fallbacks, pending approval and font licensing checks.</p></div>
+      <div class="grid">
+        <div class="type-display"><p class="eyebrow" style="color:#9be2ce">Proposed family · Manrope</p><p class="sample-h">Move work forward.</p><p class="sample-b">Aa Bb Cc 0123456789 · Clear headings and comfortable body copy across both brands.</p></div>
+        <div class="card"><h3>Type scale</h3><div class="type-scales"><span>Display</span><strong style="font-size:28px">Clear direction</strong><code>48–68 / 1.04</code><span>Page title</span><strong style="font-size:24px">A useful answer</strong><code>36–48 / 1.1</code><span>Section</span><strong style="font-size:20px">What happens next</strong><code>26–36 / 1.15</code><span>Body</span><strong>Carefully explained.</strong><code>16–18 / 1.6</code><span>Label</span><strong style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Supporting label</strong><code>12–14 / 1.4</code></div></div>
+      </div>
+      <p class="asset-note" style="margin-top:14px">Use sentence case for headings. Keep paragraphs short. Use bold to highlight a key fact, not whole paragraphs. Confirm that any selected font can be self-hosted or used under its licence.</p>
+    </section>
+
+    <section id="components">
+      <div class="section-head"><div><p class="eyebrow">04 · Interface patterns</p><h2>Same behaviour. Brand-led details.</h2></div><p>Both sites should feel related through spacing, typography, controls and accessibility. Each keeps its own accent colour and imagery.</p></div>
+      <div class="grid three">
+        <article class="card"><h3>Actions</h3><div class="button-row"><a class="button afro" href="#guidelines">Afrotrack action</a><a class="button secondary" href="#guidelines">Secondary</a></div><p class="asset-note" style="margin-top:16px">Keep one clear primary action per page section.</p></article>
+        <article class="card"><h3>OTML action</h3><div class="button-row"><a class="button otml" href="#guidelines">Book a pickup</a><a class="button text" href="#guidelines">View services</a></div><p class="asset-note" style="margin-top:16px">Booking stays easy to find on mobile.</p></article>
+        <article class="card"><h3>Form field</h3><label class="form-label" for="sample-email">Email address</label><input class="ui-field" id="sample-email" type="email" placeholder="you@example.com"><p class="asset-note">Labels remain visible. Errors explain how to fix the field.</p></article>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <article class="card"><h3>Spacing and shape</h3><p>Use a 4 px base rhythm. Common gaps: 8, 12, 16, 24, 32, 48 and 64 px. Use 8–10 px corners on cards and controls. Keep borders quiet and shadows soft.</p></article>
+        <article class="card"><h3>Page layout</h3><p>Content width 1120–1200 px. Desktop grids use 2–3 columns. At 760 px and below, stack content and keep navigation touch-friendly. Use visible focus and a minimum 44 px action target.</p></article>
+      </div>
+    </section>
+
+    <section id="guidelines">
+      <div class="section-head"><div><p class="eyebrow">05 · Brand and content rules</p><h2>Make the difference clear.</h2></div><p>Shared design foundations should help people recognise the group while making it obvious which service they are using.</p></div>
+      <div class="principles">
+        <article><h3>Afrotrack</h3><p>Precise, capable and technical. Lead with fleet outcomes, tracking, fuel and security. Use real vehicles, devices, maps and approved product imagery.</p></article>
+        <article><h3>On the Move Laundry</h3><p>Helpful, reassuring and convenient. Lead with collection, garment care and delivery. Use approved laundry, team and vehicle photography.</p></article>
+        <article><h3>ACP</h3><p>Quiet and task-focused. Reuse shared typography and controls. Keep customer-facing brand accents inside the selected business workspace.</p></article>
+      </div>
+      <div class="decision" style="margin-top:18px"><strong>Before applying this system to website pages</strong><ul><li>Approve whether current navy and orange colours stay, or the proposal’s green and teal direction becomes the new brand palette.</li><li>Supply OTML’s approved full logo and vector versions for both businesses.</li><li>Confirm whether Afrotrack’s current preloader favicon is intentional, and provide the desired favicon master for each brand.</li><li>Approve Manrope as the shared web font and confirm self-hosting or licence requirements.</li></ul></div>
+    </section>
+  </main>
+  <footer><div class="shell">Design-system review page · Source: supplied static HTML/CSS, official live website assets, and proposal concept references. Proposed items are labelled for approval.</div></footer>
+</body>
+</html>

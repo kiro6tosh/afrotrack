@@ -1,6 +1,7 @@
 """Build the three static Lockery client-review sites using only the standard library."""
 from html import escape
 from pathlib import Path
+import shutil
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site"
@@ -130,6 +131,9 @@ def build():
                         for slug, data in site["pages"].items())
         sitemap = page(site, "sitemap", "Sitemap", "Proposed page hierarchy for approval.", [])
         (folder / "sitemap.html").write_text(sitemap.replace("</main>", f"<ul>{links}</ul></main>"), encoding="utf-8")
+        guide = folder / "design-system"
+        guide.mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / "design-system" / "index.html", guide / "index.html")
     links = "".join(f'<li><a href="{key}/index.html">{escape(site["name"])}</a></li>' for key, site in SITES.items())
     (OUT / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Lockery review</title><h1>Lockery client review</h1><ul>{links}</ul></html>', encoding="utf-8")
 

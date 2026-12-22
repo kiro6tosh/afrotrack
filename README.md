@@ -2,6 +2,8 @@
 
 Three plain HTML interfaces for Afrotrack, On the Move Laundry and the shared ACP. Content is a draft for structure approval. The previews have no live forms, accounts, payments or customer records.
 
+The shared design guide is at `/design-system/` on each preview hostname. Its source is `design-system/index.html`.
+
 ## Local review
 
 Run `python build.py`, then `python -m http.server 8000 --directory site`. Open http://localhost:8000/ and choose a preview. Each site includes a linked sitemap. Edit `SITES` in `build.py` and regenerate the committed HTML.
